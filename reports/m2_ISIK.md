@@ -70,7 +70,7 @@ I used one AI tool since Milestone 1, Claude Code (Anthropic's Claude, working i
 
 ### Olcay Işık
 
-**Member:** Olcay Işık ([OlcayISIK](https://github.com/OlcayISIK)). This is an individual project; all 92 issues and all 84 merged pull requests are mine.
+**Member:** Olcay Işık ([OlcayISIK](https://github.com/OlcayISIK)). This is an individual project; all 92 issues are assigned to me, and all 84 merged pull requests are mine.
 
 **Responsibilities:** everything: requirements elicitation and specification, design, backend, frontend, testing, deployment, documentation, and project management.
 
