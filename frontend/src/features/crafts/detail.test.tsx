@@ -86,12 +86,14 @@ test("shows the description, story, characteristics, culture, and location", asy
   expect(within(header).getByRole("link", { name: "Ayşe" })).toHaveAttribute("href", "/users/7");
 });
 
+const part = { tools: [], colors: [], dimensions: [] };
+
 test("parts made of other materials are listed with their materials", async () => {
   serveCraft(
     makeCraftDetail({
       parts: [
-        { id: 1, name: "Body", materials: [materials[0]] },
-        { id: 2, name: "Strap", materials: [materials[2]] },
+        { ...part, id: 1, name: "Body", materials: [materials[0]] },
+        { ...part, id: 2, name: "Strap", materials: [materials[2]] },
       ],
     }),
   );
@@ -104,6 +106,36 @@ test("parts made of other materials are listed with their materials", async () =
     "href",
     "/crafts?search=Wool",
   );
+});
+
+test("each part shows its own tools, dimensions, and colors", async () => {
+  serveCraft(
+    makeCraftDetail({
+      parts: [
+        {
+          id: 1,
+          name: "Blade",
+          materials: [materials[0]],
+          tools: [tools[0]],
+          colors: ["#c0c0c0"],
+          dimensions: [
+            { type: "length", value: 30, unit: "cm" },
+            { type: "weight", value: 250, unit: "g" },
+          ],
+        },
+      ],
+    }),
+  );
+  renderRoute("/crafts/1");
+
+  const facts = await screen.findByRole("region", { name: "Craft facts" });
+  const parts = within(facts).getByText("Parts").nextElementSibling as HTMLElement;
+  expect(within(parts).getByRole("link", { name: tools[0].name })).toHaveAttribute(
+    "href",
+    `/crafts?search=${tools[0].name}`,
+  );
+  expect(parts).toHaveTextContent("length 30 cm · 250 g");
+  expect(within(parts).getByRole("list", { name: "Colors of Blade" })).toHaveTextContent("#c0c0c0");
 });
 
 test("a craft without a story shows no author story", async () => {

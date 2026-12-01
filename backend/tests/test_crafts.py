@@ -373,6 +373,7 @@ def test_detail_query_count_is_fixed(api_client, django_assert_max_num_queries, 
     for name in ("Blade", "Handle"):
         part = CraftPart.objects.create(craft=craft, name=name)
         part.materials.add(*Material.objects.all()[:2])
+        part.tools.add(*Tool.objects.all()[:2])
 
-    with django_assert_max_num_queries(8):
+    with django_assert_max_num_queries(9):
         api_client.get(craft_url(craft))

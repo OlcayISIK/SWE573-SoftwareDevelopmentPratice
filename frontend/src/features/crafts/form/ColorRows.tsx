@@ -1,15 +1,30 @@
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { get, useFieldArray, type FieldError, type UseFormReturn } from "react-hook-form";
 
 import { TextField } from "@/components/form/TextField";
 
 import { parseColor, toStoredColor } from "../colors";
 import { Swatch } from "../components/Swatch";
 
-import { MAX_COLORS, type CraftFormValues } from "./schema";
+import { MAX_COLORS, type ColorRow, type CraftFormValues } from "./schema";
 
 const changed = { shouldValidate: true, shouldDirty: true };
 
-export function ColorRows({ form }: { form: UseFormReturn<CraftFormValues> }) {
+/** The colors of the whole craft, or of one of its parts. */
+export type ColorListName = "colors" | `parts.${number}.colors`;
+
+type ListErrors = (Record<number, { code?: FieldError }> & FieldError) | undefined;
+
+export function ColorRows({
+  form,
+  name = "colors",
+  title = "Colors (optional)",
+  showHint = true,
+}: {
+  form: UseFormReturn<CraftFormValues>;
+  name?: ColorListName;
+  title?: string;
+  showHint?: boolean;
+}) {
   const {
     control,
     register,
@@ -17,20 +32,24 @@ export function ColorRows({ form }: { form: UseFormReturn<CraftFormValues> }) {
     watch,
     formState: { errors },
   } = form;
-  const { fields, append, remove } = useFieldArray({ control, name: "colors" });
-  const rows = watch("colors");
+  const { fields, append, remove } = useFieldArray({ control, name });
+  const rows: ColorRow[] = watch(name) ?? [];
+  const listErrors: ListErrors = get(errors, name);
+  const listError = listErrors?.message ?? get(errors, `${name}.root`)?.message;
 
   return (
     <div className="space-y-3">
-      <p className="font-medium text-stone-800">Colors (optional)</p>
-      <p className="text-sm text-stone-600">
-        Pick a color, or type its code: a hex code like #1e40af, rgb(30, 64, 175), hsl(225 71% 40%),
-        or a CSS color name like turquoise.
-      </p>
+      <p className="font-medium text-stone-800">{title}</p>
+      {showHint && (
+        <p className="text-sm text-stone-600">
+          Pick a color, or type its code: a hex code like #1e40af, rgb(30, 64, 175), hsl(225 71%
+          40%), or a CSS color name like turquoise.
+        </p>
+      )}
       {fields.map((field, index) => {
         const parsed = parseColor(rows[index]?.code ?? "");
         const setColor = (hex: string, alpha: number) =>
-          setValue(`colors.${index}.code`, toStoredColor({ hex, alpha }), changed);
+          setValue(`${name}.${index}.code`, toStoredColor({ hex, alpha }), changed);
 
         return (
           <fieldset
@@ -54,8 +73,8 @@ export function ColorRows({ form }: { form: UseFormReturn<CraftFormValues> }) {
               label="Color code"
               autoComplete="off"
               spellCheck={false}
-              error={errors.colors?.[index]?.code?.message}
-              {...register(`colors.${index}.code`)}
+              error={listErrors?.[index]?.code?.message}
+              {...register(`${name}.${index}.code`)}
             />
             <label className="block text-sm font-medium text-stone-800">
               Opacity {parsed ? `${Math.round(parsed.alpha * 100)}%` : ""}
@@ -90,11 +109,7 @@ export function ColorRows({ form }: { form: UseFormReturn<CraftFormValues> }) {
           Add a color
         </button>
       )}
-      {(errors.colors?.message ?? errors.colors?.root?.message) && (
-        <p className="text-sm text-red-700">
-          {errors.colors?.message ?? errors.colors?.root?.message}
-        </p>
-      )}
+      {listError && <p className="text-sm text-red-700">{listError}</p>}
     </div>
   );
 }

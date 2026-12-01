@@ -99,9 +99,16 @@ def set_parts(craft, parts):
     """Replaces the craft's parts, keeping the order they were given in."""
     craft.parts.all().delete()
     for index, part in enumerate(parts):
-        CraftPart.objects.create(craft=craft, name=part["name"], order=index).materials.set(
-            part["materials"]
+        # A partial update skips the defaults of nested fields, so missing lists are empty.
+        row = CraftPart.objects.create(
+            craft=craft,
+            name=part["name"],
+            colors=part.get("colors", []),
+            dimensions=part.get("dimensions", []),
+            order=index,
         )
+        row.materials.set(part["materials"])
+        row.tools.set(part.get("tools", []))
 
 
 PLACE_FIELDS = ("address", "city", "country", "latitude", "longitude")
@@ -523,9 +530,8 @@ def _move_crafts(item, into):
         field = "tools" if isinstance(item, Tool) else "materials"
         for craft in crafts.filter(**{field: item}):
             getattr(craft, field).add(into)
-        if isinstance(item, Material):
-            for part in CraftPart.objects.filter(materials=item):
-                part.materials.add(into)
+        for part in CraftPart.objects.filter(**{field: item}):
+            getattr(part, field).add(into)
         into.craft_types.add(*item.craft_types.all())
         return
     field = {Category: "category", CraftType: "craft_type", Culture: "culture"}[type(item)]

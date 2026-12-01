@@ -2,36 +2,41 @@ import { useFieldArray, type UseFormReturn } from "react-hook-form";
 
 import { TextField } from "@/components/form/TextField";
 
-import type { Material } from "../types";
+import type { Material, Tool } from "../types";
 
+import { ColorRows } from "./ColorRows";
+import { DimensionRows } from "./DimensionRows";
 import { ItemPicker } from "./ItemPicker";
 import {
   emptyPart,
   MAX_MATERIALS,
   MAX_PARTS,
+  MAX_TOOLS,
   type ChosenItem,
   type CraftFormValues,
 } from "./schema";
 
 const changed = { shouldValidate: true, shouldDirty: true };
 
+type CreateItem = (name: string, description?: string, wikidataId?: string) => Promise<ChosenItem>;
+
 /**
- * Parts of the craft made of their own materials, such as a metal blade and a wooden handle.
- * Each part has a name and the materials it is made of.
+ * Parts of the craft, such as a metal blade and a wooden handle. Each part has a name, the
+ * materials it is made of, and its own tools, dimensions, and colors.
  */
 export function PartRows({
   form,
   materials,
+  tools,
   onCreateMaterial,
+  onCreateTool,
   craftTypeName,
 }: {
   form: UseFormReturn<CraftFormValues>;
   materials: Material[] | undefined;
-  onCreateMaterial: (
-    name: string,
-    description?: string,
-    wikidataId?: string,
-  ) => Promise<ChosenItem>;
+  tools: Tool[] | undefined;
+  onCreateMaterial: CreateItem;
+  onCreateTool: CreateItem;
   craftTypeName?: string;
 }) {
   const {
@@ -49,8 +54,9 @@ export function PartRows({
     <div className="space-y-3">
       <p className="font-semibold text-deep-sea">Parts (optional)</p>
       <p className="text-sm text-stone-600">
-        When parts of the craft are made of different materials, such as a metal blade and a wooden
-        handle, add each part with its materials. The materials above are for the whole craft.
+        When parts of the craft differ, such as a metal blade and a wooden handle, add each part
+        with its materials, and the tools, dimensions, and colors of that part. The tools,
+        materials, dimensions, and colors elsewhere on the form are for the whole craft.
       </p>
       {fields.map((field, index) => {
         const name = rows[index]?.name.trim();
@@ -91,6 +97,30 @@ export function PartRows({
               craftTypeName={craftTypeName}
               max={MAX_MATERIALS}
               error={errors.parts?.[index]?.materials?.message}
+            />
+            <ItemPicker
+              label={name ? `Tools for ${name}` : "Tools for this part"}
+              noun="tool"
+              items={tools}
+              value={rows[index]?.tools ?? []}
+              onChange={(value) => setValue(`parts.${index}.tools`, value, changed)}
+              onCreate={onCreateTool}
+              craftTypeName={craftTypeName}
+              max={MAX_TOOLS}
+              error={errors.parts?.[index]?.tools?.message}
+            />
+            <DimensionRows
+              form={form}
+              name={`parts.${index}.dimensions`}
+              title={
+                name ? `Dimensions of ${name} (optional)` : "Dimensions of this part (optional)"
+              }
+            />
+            <ColorRows
+              form={form}
+              name={`parts.${index}.colors`}
+              title={name ? `Colors of ${name} (optional)` : "Colors of this part (optional)"}
+              showHint={false}
             />
           </fieldset>
         );

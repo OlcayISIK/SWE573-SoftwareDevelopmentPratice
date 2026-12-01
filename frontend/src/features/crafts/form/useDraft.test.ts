@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { useForm } from "react-hook-form";
 
 import { emptyCraftForm, type CraftFormValues } from "./schema";
-import { clearDraft, useDraft } from "./useDraft";
+import { clearDraft, loadDraft, useDraft } from "./useDraft";
 
 const DRAFT_KEY = "ic.craft-draft.v3";
 
@@ -41,4 +41,11 @@ test("clearing the draft right after typing cancels the waiting save", () => {
   act(() => vi.advanceTimersByTime(1000));
 
   expect(localStorage.getItem(DRAFT_KEY)).toBeNull();
+});
+
+test("parts in a draft saved before parts had tools, colors, and dimensions get empty lists", () => {
+  const part = { name: "Blade", materials: [{ id: 41, name: "Iron" }] };
+  localStorage.setItem(DRAFT_KEY, JSON.stringify({ name: "Yatağan", parts: [part] }));
+
+  expect(loadDraft()?.parts).toEqual([{ ...part, tools: [], colors: [], dimensions: [] }]);
 });

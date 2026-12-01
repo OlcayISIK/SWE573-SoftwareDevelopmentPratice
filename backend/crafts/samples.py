@@ -72,6 +72,9 @@ def _part(item):
     return {
         "name": item["name"],
         "materials": [_lookup(Material, name=name) for name in item["materials"]],
+        "tools": [_lookup(Tool, name=name) for name in item.get("tools", [])],
+        "colors": item.get("colors", []),
+        "dimensions": item.get("dimensions", []),
     }
 
 

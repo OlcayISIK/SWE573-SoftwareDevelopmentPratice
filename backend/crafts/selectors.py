@@ -179,7 +179,8 @@ def _related_condition(related):
             condition |= Q(**{f"{field}__in": ids[kind]})
     if ids.get("tool"):
         tools = Craft.tools.through.objects.filter(craft_id=OuterRef("pk"), tool_id__in=ids["tool"])
-        condition |= Exists(tools)
+        in_parts = CraftPart.objects.filter(craft=OuterRef("pk"), tools__in=ids["tool"])
+        condition |= Exists(tools) | Exists(in_parts)
     if ids.get("material"):
         materials = Craft.materials.through.objects.filter(
             craft_id=OuterRef("pk"), material_id__in=ids["material"]
@@ -211,8 +212,12 @@ def _matches(word, related=None):
         condition |= Q(**{f"{field}__iregex": pattern})
     for model in (Tool, Material):
         condition |= Exists(model.objects.filter(crafts=OuterRef("pk"), name__iregex=pattern))
-    # A part matches by its own name, such as "handle", or by one of its materials.
-    in_part = Q(name__iregex=pattern) | Q(materials__name__iregex=pattern)
+    # A part matches by its own name, such as "handle", or by one of its materials or tools.
+    in_part = (
+        Q(name__iregex=pattern)
+        | Q(materials__name__iregex=pattern)
+        | Q(tools__name__iregex=pattern)
+    )
     condition |= Exists(CraftPart.objects.filter(in_part, craft=OuterRef("pk")))
     in_place = Q()
     for field in SEARCHED_PLACE_FIELDS:
@@ -367,7 +372,9 @@ def get_visible_craft(craft_id, viewer=None):
     craft = (
         visible_crafts(viewer)
         .select_related("category", "craft_type", "culture", "author__profile")
-        .prefetch_related("media", "tools", "materials", "parts__materials", "colors", "places")
+        .prefetch_related(
+            "media", "tools", "materials", "parts__materials", "parts__tools", "colors", "places"
+        )
         .annotate(story_count=_published_stories())
         .filter(pk=craft_id)
         .first()
