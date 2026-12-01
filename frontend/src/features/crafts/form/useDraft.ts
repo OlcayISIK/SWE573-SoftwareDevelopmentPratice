@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
-import { emptyCraftForm, type CraftFormValues } from "./schema";
+import { emptyCraftForm, toPartRow, type CraftFormValues } from "./schema";
 
 // The key changes when the form is reshaped, so a draft from an older form is not restored.
 // Newly added fields do not need a new key; see loadDraft.
@@ -16,8 +16,10 @@ export function loadDraft(): CraftFormValues | null {
   try {
     OLD_DRAFT_KEYS.forEach((key) => localStorage.removeItem(key));
     const raw = localStorage.getItem(DRAFT_KEY);
-    // Fields added to the form since the draft was saved start empty.
-    return raw ? { ...emptyCraftForm, ...(JSON.parse(raw) as Partial<CraftFormValues>) } : null;
+    if (!raw) return null;
+    // Fields added to the form since the draft was saved start empty, also within parts.
+    const draft = { ...emptyCraftForm, ...(JSON.parse(raw) as Partial<CraftFormValues>) };
+    return { ...draft, parts: draft.parts.map(toPartRow) };
   } catch {
     return null;
   }

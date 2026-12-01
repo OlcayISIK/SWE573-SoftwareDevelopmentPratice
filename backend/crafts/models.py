@@ -383,12 +383,19 @@ class CraftPlace(BaseModel):
 class CraftPart(BaseModel):
     """
     A part of a craft made of its own materials, such as a metal blade and a wooden handle. The
-    craft's own `materials` are those of the whole piece; parts are listed only when they differ.
+    craft's own `materials`, `tools`, colors, and dimensions are those of the whole piece; a part
+    has its own, which are listed only when they differ.
     """
 
     craft = models.ForeignKey(Craft, on_delete=models.CASCADE, related_name="parts")
     name = models.CharField(max_length=80)
     materials = models.ManyToManyField(Material, related_name="craft_parts")
+    # The tools this part is made with, such as a hammer for the blade.
+    tools = models.ManyToManyField(Tool, related_name="craft_parts", blank=True)
+    # "#rrggbb", or "#rrggbbaa" when see-through, in the order the author listed them.
+    colors = models.JSONField(default=list, blank=True)
+    # Rows like a craft's `attributes["dimensions"]`: {"type", "value", "unit"}.
+    dimensions = models.JSONField(default=list, blank=True)
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

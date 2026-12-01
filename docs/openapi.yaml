@@ -4341,10 +4341,28 @@ components:
           items:
             $ref: '#/components/schemas/NamedItem'
           readOnly: true
+        tools:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedItem'
+          readOnly: true
+        colors:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        dimensions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Dimension'
+          readOnly: true
       required:
+      - colors
+      - dimensions
       - id
       - materials
       - name
+      - tools
     CraftPin:
       type: object
       description: A pin for one place of a craft; a craft in several places has several
@@ -4487,8 +4505,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PartInputRequest'
-          description: Parts made of their own materials, such as a metal blade and
-            a wooden handle. `materials` stays for what the whole craft is made of.
+          description: Parts with their own materials, tools, colors, and dimensions,
+            such as a metal blade and a wooden handle. `materials`, `tools`, `colors`,
+            and `attributes` stay for the whole craft.
         culture:
           type: integer
         places:
@@ -4587,6 +4606,23 @@ components:
           type: string
       required:
       - detail
+    Dimension:
+      type: object
+      description: Rejects keys that are not declared, so stored JSON stays predictable.
+      properties:
+        type:
+          $ref: '#/components/schemas/DimensionTypeEnum'
+        value:
+          type: number
+          format: double
+          maximum: 100000
+          minimum: 0.01
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+      required:
+      - type
+      - unit
+      - value
     DimensionRequest:
       type: object
       description: Rejects keys that are not declared, so stored JSON stays predictable.
@@ -5520,7 +5556,8 @@ components:
           example: 1
     PartInputRequest:
       type: object
-      description: A part of the craft made of its own materials.
+      description: A part of the craft with its own materials, tools, colors, and
+        dimensions.
       properties:
         name:
           type: string
@@ -5532,6 +5569,25 @@ components:
           items:
             type: integer
           description: What this part is made of.
+        tools:
+          type: array
+          items:
+            type: integer
+          description: The tools this part is made with.
+        colors:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 9
+          description: The colors of this part, as "#rrggbb", or "#rrggbbaa" when
+            see-through.
+          maxItems: 10
+        dimensions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DimensionRequest'
+          description: The size, weight, or volume of this part, each type once.
       required:
       - materials
       - name
@@ -5576,8 +5632,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PartInputRequest'
-          description: Parts made of their own materials, such as a metal blade and
-            a wooden handle. `materials` stays for what the whole craft is made of.
+          description: Parts with their own materials, tools, colors, and dimensions,
+            such as a metal blade and a wooden handle. `materials`, `tools`, `colors`,
+            and `attributes` stay for the whole craft.
         culture:
           type: integer
         places:

@@ -6,6 +6,7 @@ import {
   DIMENSION_UNITS,
   unitsFor,
   type CraftAttributes,
+  type Dimension,
   type DimensionType,
 } from "../attributes";
 import { parseColor, toStoredColor } from "../colors";
@@ -41,14 +42,6 @@ const coordinate = (limit: number) =>
 
 const chosenItem = z.object({ id: z.number(), name: z.string() });
 
-const part = z.object({
-  name: required("Name the part, such as Blade or Handle.").max(80),
-  materials: z
-    .array(chosenItem)
-    .min(1, "Choose what this part is made of.")
-    .max(MAX_MATERIALS, `Choose at most ${MAX_MATERIALS} materials.`),
-});
-
 const place = z.object({
   address: required("Enter the address of this place.").max(255),
   city: z.string(),
@@ -79,14 +72,63 @@ const dimension = z
     message: "Pick a unit for this measure.",
   });
 
+const toolList = z.array(chosenItem).max(MAX_TOOLS, `Choose at most ${MAX_TOOLS} tools.`);
+
+/** Colors of the whole craft or of one part, each listed once whatever its opacity. */
+const colorList = z
+  .array(color)
+  .max(MAX_COLORS, `Add at most ${MAX_COLORS} colors.`)
+  .superRefine((rows, context) => {
+    const seen = new Set<string>();
+    rows.forEach((row, index) => {
+      const hex = parseColor(row.code)?.hex;
+      if (!hex) return;
+      if (seen.has(hex)) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [index, "code"],
+          message: "This color is already listed.",
+        });
+      }
+      seen.add(hex);
+    });
+  });
+
+/** Dimensions of the whole craft or of one part, each measure entered once. */
+const dimensionList = z.array(dimension).superRefine((rows, context) => {
+  const seen = new Set<DimensionType>();
+  rows.forEach((row, index) => {
+    if (seen.has(row.type)) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [index, "type"],
+        message: "This dimension is already entered.",
+      });
+    }
+    seen.add(row.type);
+  });
+});
+
+/** A part with its own materials, tools, colors, and dimensions. */
+const part = z.object({
+  name: required("Name the part, such as Blade or Handle.").max(80),
+  materials: z
+    .array(chosenItem)
+    .min(1, "Choose what this part is made of.")
+    .max(MAX_MATERIALS, `Choose at most ${MAX_MATERIALS} materials.`),
+  tools: toolList,
+  colors: colorList,
+  dimensions: dimensionList,
+});
+
 export const craftFormSchema = z.object({
   name: required("Enter the name of the craft.").max(150),
   category: required("Choose a category."),
   craft_type: required("Choose a craft type."),
   culture: required("Choose the culture the craft belongs to."),
-  tools: z.array(chosenItem).max(MAX_TOOLS, `Choose at most ${MAX_TOOLS} tools.`),
+  tools: toolList,
   materials: z.array(chosenItem).max(MAX_MATERIALS, `Choose at most ${MAX_MATERIALS} materials.`),
-  /** Parts made of their own materials, such as a metal blade and a wooden handle. */
+  /** Parts with their own materials, tools, colors, and dimensions, such as a metal blade. */
   parts: z
     .array(part)
     .max(MAX_PARTS, `Add at most ${MAX_PARTS} parts.`)
@@ -130,24 +172,7 @@ export const craftFormSchema = z.object({
   story: z.string(),
   practice_status: z.enum(["unknown", "living", "endangered", "no_longer_practiced"]),
   practice_status_source: z.string().max(500, "Keep the source under 500 characters."),
-  colors: z
-    .array(color)
-    .max(MAX_COLORS, `Add at most ${MAX_COLORS} colors.`)
-    .superRefine((rows, context) => {
-      const seen = new Set<string>();
-      rows.forEach((row, index) => {
-        const hex = parseColor(row.code)?.hex;
-        if (!hex) return;
-        if (seen.has(hex)) {
-          context.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: [index, "code"],
-            message: "This color is already listed.",
-          });
-        }
-        seen.add(hex);
-      });
-    }),
+  colors: colorList,
   date: z
     .object({
       kind: z.enum(["unknown", "year", "day"]),
@@ -190,19 +215,7 @@ export const craftFormSchema = z.object({
       }
     }),
   attributes: z.object({
-    dimensions: z.array(dimension).superRefine((rows, context) => {
-      const seen = new Set<DimensionType>();
-      rows.forEach((row, index) => {
-        if (seen.has(row.type)) {
-          context.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: [index, "type"],
-            message: "This dimension is already entered.",
-          });
-        }
-        seen.add(row.type);
-      });
-    }),
+    dimensions: dimensionList,
     distinguishing_features: z.string().max(1000),
   }),
 });
@@ -221,7 +234,9 @@ const PLACE_FIELDS = Array.from({ length: MAX_PLACES }, (_, index) =>
 ).flat();
 
 const PART_FIELDS = Array.from({ length: MAX_PARTS }, (_, index) =>
-  (["name", "materials"] as const).map((field) => `parts.${index}.${field}` as const),
+  (["name", "materials", "tools", "colors", "dimensions"] as const).map(
+    (field) => `parts.${index}.${field}` as const,
+  ),
 ).flat();
 
 /** Every field the form renders, used to place server errors next to the right input. */
@@ -278,7 +293,13 @@ export const emptyCraftForm: CraftFormValues = {
   },
 };
 
-export const emptyPart: PartRow = { name: "", materials: [] };
+export const emptyPart: PartRow = {
+  name: "",
+  materials: [],
+  tools: [],
+  colors: [],
+  dimensions: [],
+};
 
 export const newDimension: DimensionRow = { type: "height", value: "", unit: "cm" };
 
@@ -289,7 +310,13 @@ export interface CraftPayload {
   culture: number;
   tools: number[];
   materials: number[];
-  parts: { name: string; materials: number[] }[];
+  parts: {
+    name: string;
+    materials: number[];
+    tools: number[];
+    colors: string[];
+    dimensions: Dimension[];
+  }[];
   places: {
     address: string;
     city: string;
@@ -320,14 +347,16 @@ function toDatePayload(date: CraftFormValues["date"]): CraftPayload["date"] {
   return { kind: "unknown" };
 }
 
+const toDimensions = (rows: DimensionRow[]) =>
+  rows.map((row) => ({ ...row, value: Number(row.value) }));
+
+const toColors = (rows: ColorRow[]) => rows.map((row) => toStoredColor(parseColor(row.code)!));
+
 export function toPayload(values: CraftFormValues): CraftPayload {
   const { attributes } = values;
   const payloadAttributes: CraftAttributes = {};
   if (attributes.dimensions.length) {
-    payloadAttributes.dimensions = attributes.dimensions.map((row) => ({
-      ...row,
-      value: Number(row.value),
-    }));
+    payloadAttributes.dimensions = toDimensions(attributes.dimensions);
   }
   if (attributes.distinguishing_features.trim()) {
     payloadAttributes.distinguishing_features = attributes.distinguishing_features.trim();
@@ -343,6 +372,9 @@ export function toPayload(values: CraftFormValues): CraftPayload {
     parts: values.parts.map((row) => ({
       name: row.name.trim(),
       materials: row.materials.map((item) => item.id),
+      tools: row.tools.map((item) => item.id),
+      colors: toColors(row.colors),
+      dimensions: toDimensions(row.dimensions),
     })),
     places: values.places.map((row, index) => ({
       address: row.address.trim(),
@@ -359,9 +391,17 @@ export function toPayload(values: CraftFormValues): CraftPayload {
     practice_status_source:
       values.practice_status === "unknown" ? "" : values.practice_status_source.trim(),
     date: toDatePayload(values.date),
-    colors: values.colors.map((row) => toStoredColor(parseColor(row.code)!)),
+    colors: toColors(values.colors),
     attributes: payloadAttributes,
   };
+}
+
+const fromDimensions = (rows: Dimension[]): DimensionRow[] =>
+  rows.map((row) => ({ ...row, value: String(row.value) }));
+
+/** A part as the form edits it; parts in older drafts have no tools, colors, or dimensions. */
+export function toPartRow(row: Partial<PartRow>): PartRow {
+  return { ...emptyPart, ...row };
 }
 
 export function fromCraft(craft: CraftDetail): CraftFormValues {
@@ -374,7 +414,13 @@ export function fromCraft(craft: CraftDetail): CraftFormValues {
     culture: craft.culture ? String(craft.culture.id) : "",
     tools: craft.tools.map(chosen),
     materials: craft.materials.map(chosen),
-    parts: craft.parts.map((row) => ({ name: row.name, materials: row.materials.map(chosen) })),
+    parts: craft.parts.map((row) => ({
+      name: row.name,
+      materials: row.materials.map(chosen),
+      tools: row.tools.map(chosen),
+      colors: row.colors.map((code) => ({ code })),
+      dimensions: fromDimensions(row.dimensions as Dimension[]),
+    })),
     places: craft.places.map((row) => ({
       address: row.address,
       city: row.city,
@@ -396,10 +442,7 @@ export function fromCraft(craft: CraftDetail): CraftFormValues {
     },
     colors: craft.colors.map((code) => ({ code })),
     attributes: {
-      dimensions: (attributes.dimensions ?? []).map((row) => ({
-        ...row,
-        value: String(row.value),
-      })),
+      dimensions: fromDimensions(attributes.dimensions ?? []),
       distinguishing_features: attributes.distinguishing_features ?? "",
     },
   };

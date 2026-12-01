@@ -84,6 +84,8 @@ export function CraftFields({
   const addMaterial = useAddLookup(lookupsApi.addMaterial);
   const addMaterialFor = (name: string, description?: string, wikidataId?: string) =>
     addMaterial.mutateAsync([name, craftTypeId ?? undefined, description, wikidataId]);
+  const addToolFor = (name: string, description?: string, wikidataId?: string) =>
+    addTool.mutateAsync([name, craftTypeId ?? undefined, description, wikidataId]);
 
   // A craft type belongs to one category, so a new category clears it.
   const previousCategory = useRef(category);
@@ -236,9 +238,7 @@ export function CraftFields({
           items={tools.data}
           value={watch("tools")}
           onChange={(value) => setValue("tools", value, changed)}
-          onCreate={(name, description, wikidataId) =>
-            addTool.mutateAsync([name, craftTypeId ?? undefined, description, wikidataId])
-          }
+          onCreate={addToolFor}
           craftTypeName={craftTypeName}
           max={MAX_TOOLS}
           error={errors.tools?.message}
@@ -257,7 +257,9 @@ export function CraftFields({
         <PartRows
           form={form}
           materials={materials.data}
+          tools={tools.data}
           onCreateMaterial={addMaterialFor}
+          onCreateTool={addToolFor}
           craftTypeName={craftTypeName}
         />
       </fieldset>

@@ -1157,6 +1157,9 @@ export interface components {
             readonly id: number;
             readonly name: string;
             readonly materials: components["schemas"]["NamedItem"][];
+            readonly tools: components["schemas"]["NamedItem"][];
+            readonly colors: string[];
+            readonly dimensions: components["schemas"]["Dimension"][];
         };
         /** @description A pin for one place of a craft; a craft in several places has several pins. */
         CraftPin: {
@@ -1210,7 +1213,7 @@ export interface components {
             craft_type: number;
             tools?: number[];
             materials?: number[];
-            /** @description Parts made of their own materials, such as a metal blade and a wooden handle. `materials` stays for what the whole craft is made of. */
+            /** @description Parts with their own materials, tools, colors, and dimensions, such as a metal blade and a wooden handle. `materials`, `tools`, `colors`, and `attributes` stay for the whole craft. */
             parts?: components["schemas"]["PartInputRequest"][];
             culture: number;
             /** @description Where the craft is made or belongs. Mark at most one as the origin. */
@@ -1250,6 +1253,13 @@ export interface components {
         };
         Detail: {
             detail: string;
+        };
+        /** @description Rejects keys that are not declared, so stored JSON stays predictable. */
+        Dimension: {
+            type: components["schemas"]["DimensionTypeEnum"];
+            /** Format: double */
+            value: number;
+            unit: components["schemas"]["UnitEnum"];
         };
         /** @description Rejects keys that are not declared, so stored JSON stays predictable. */
         DimensionRequest: {
@@ -1622,12 +1632,18 @@ export interface components {
             /** @example 1 */
             totalPages: number;
         };
-        /** @description A part of the craft made of its own materials. */
+        /** @description A part of the craft with its own materials, tools, colors, and dimensions. */
         PartInputRequest: {
             /** @description The part, such as "Blade" or "Handle". */
             name: string;
             /** @description What this part is made of. */
             materials: number[];
+            /** @description The tools this part is made with. */
+            tools?: number[];
+            /** @description The colors of this part, as "#rrggbb", or "#rrggbbaa" when see-through. */
+            colors?: string[];
+            /** @description The size, weight, or volume of this part, each type once. */
+            dimensions?: components["schemas"]["DimensionRequest"][];
         };
         PasswordResetConfirmRequest: {
             uid: string;
@@ -1640,7 +1656,7 @@ export interface components {
             craft_type?: number;
             tools?: number[];
             materials?: number[];
-            /** @description Parts made of their own materials, such as a metal blade and a wooden handle. `materials` stays for what the whole craft is made of. */
+            /** @description Parts with their own materials, tools, colors, and dimensions, such as a metal blade and a wooden handle. `materials`, `tools`, `colors`, and `attributes` stay for the whole craft. */
             parts?: components["schemas"]["PartInputRequest"][];
             culture?: number;
             /** @description Where the craft is made or belongs. Mark at most one as the origin. */
