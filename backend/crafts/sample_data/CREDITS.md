@@ -74,3 +74,24 @@ the app also names its author and license.
 | zapotec-rug-2.jpg | Thelmadatter | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:RuginProgressTeotitlan.JPG) |
 | topeng-mask-1.jpg | Gunawan Kartapranata | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Topeng_Bali.jpg) |
 | topeng-mask-2.jpg | Pande Putu Yoga Kamayana | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Tari_Topeng_at_Bangli,_Bali.jpg) |
+| kara-cadir-1.jpg | Dosseman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Antalya_Museum_nomads_tent_4900.jpg) |
+| heybe-1.jpg | The Metropolitan Museum of Art | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Double_Saddlebag_(Heybe)_MET_DP700909.jpg) |
+| heybe-2.jpg | Gukkumavuk | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Heybe_detay.jpg) |
+| dosemealti-carpet-1.jpg | Dosseman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Antalya_museum_D%C3%B6%C5%9Femealt%C4%B1_carpet,_20th_century_4889.jpg) |
+| dosemealti-carpet-2.jpg | Dosseman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Antalya_museum_D%C3%B6%C5%9Femealt%C4%B1_carpet,_20th_century_4893.jpg) |
+| kaval-1.jpg | Hidayetgoktas | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Kaval_Sokak_Muzigi.jpg) |
+| kaval-2.jpg | Joan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Kaval,_masula_and_fla%C3%BCa_(folkloric_recorders).jpg) |
+| yagcibedir-carpet-1.jpg | Guney84 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Yagc%C4%B1bedir_hal%C4%B1lar%C4%B1.jpg) |
+| yagcibedir-carpet-2.jpg | Şevki karaca | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Halidokuma.jpg) |
+| coban-kepenegi-1.jpg | Şevki karaca | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Kepenek_ustasi.jpg) |
+| igne-oyasi-1.jpg | Murteza 34 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:%C4%B0%C4%9Fne_Oyas%C4%B1.jpeg) |
+| carik-1.jpg | Satirdan kahraman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:%C3%87ar%C4%B1k.jpg) |
+| carik-2.jpg | Cobija | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Osmanl%C4%B1_d%C3%B6nemi_%C3%A7ar%C4%B1k%C3%A7%C4%B1_d%C3%BCkkan%C4%B1.JPG) |
+| yoruk-head-ornament-1.jpg | Felix von Luschan | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Stirnschmuck_einer_J%C3%BCr%C3%BCkin_Von_Luschan_1889.jpg) |
+| tokat-yazma-1.jpg | Basak | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Tokat_elmal%C4%B1s%C4%B1.jpg) |
+| tokat-yazma-2.jpg | Basak | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Tokat_yazmas%C4%B1_kal%C4%B1plar%C4%B1.jpg) |
+| wooden-spoon-1.jpg | Şevki karaca | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Tahta_ka%C5%9F%C4%B1k_oyma.jpg) |
+| wooden-spoon-2.jpg | Şevki karaca | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Dededen_toruna_kasik_oyma.jpg) |
+| menemen-testi-1.jpg | Satirdan kahraman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Su_testisi.jpg) |
+| menemen-testi-2.jpg | Turpcan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:%C3%87%C3%B6mlek_Yap%C4%B1m%C4%B1.jpg) |
+| hasir-bilezik-1.jpg | aokaratekin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Has%C4%B1r_Bilezik_-www.aliaga.gov.tr_-_panoramio.jpg) |
