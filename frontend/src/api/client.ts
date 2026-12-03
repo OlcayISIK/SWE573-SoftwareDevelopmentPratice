@@ -1,8 +1,9 @@
-import axios, { type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
+import axios, { isCancel, type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
 
 import { config } from "@/lib/config";
 
-import { ApiError, toApiError, unwrap } from "./envelope";
+import { ApiError, isEnvelope, toApiError, unwrap } from "./envelope";
+import { isWakingStatus, serverStatus, type RequestOutcome } from "./serverStatus";
 import { session, type TokenPair } from "./session";
 
 export const apiClient = axios.create({ baseURL: config.apiBaseUrl });
@@ -39,6 +40,19 @@ export function refreshAccessToken(): Promise<string> {
 }
 
 type RetriableConfig = InternalAxiosRequestConfig & { _retried?: boolean };
+type TrackedConfig = InternalAxiosRequestConfig & { _finish?: (outcome: RequestOutcome) => void };
+
+/** No answer, or a 502, 503, or 504 from the host rather than from our API, means asleep. */
+function outcomeOf(error: unknown): RequestOutcome {
+  if (isCancel(error)) {
+    return "canceled";
+  }
+  const response = axios.isAxiosError(error) ? error.response : undefined;
+  if (!response) {
+    return "unreachable";
+  }
+  return isWakingStatus(response.status) && !isEnvelope(response.data) ? "unreachable" : "answered";
+}
 
 function isAuthEndpoint(url = "") {
   return url.startsWith("/auth/");
@@ -49,15 +63,19 @@ apiClient.interceptors.request.use((request) => {
   if (token && !request.headers.Authorization) {
     request.headers.Authorization = `Bearer ${token}`;
   }
+  // Notices when the server takes long to answer because it is waking up.
+  (request as TrackedConfig)._finish = serverStatus.track();
   return request;
 });
 
 apiClient.interceptors.response.use(
   (response) => {
+    (response.config as TrackedConfig)._finish?.("answered");
     response.data = unwrap(response.data);
     return response;
   },
   async (error) => {
+    (error.config as TrackedConfig | undefined)?._finish?.(outcomeOf(error));
     const original = error.config as RetriableConfig | undefined;
     const canRetry =
       error.response?.status === 401 &&

@@ -1,4 +1,5 @@
 import { toApiError } from "@/api/envelope";
+import { serverStatus } from "@/api/serverStatus";
 
 import { toast } from "./toast";
 
@@ -9,6 +10,11 @@ import { toast } from "./toast";
 export function notifyGlobalError(error: unknown, retry?: () => void) {
   const apiError = toApiError(error);
   const action = retry ? { label: "Retry", onClick: retry } : undefined;
+
+  // While the server is waking up, its notice explains the failures, and they load again after.
+  if (serverStatus.isWaking() && (apiError.isNetworkError || apiError.status >= 500)) {
+    return;
+  }
 
   if (apiError.isNetworkError) {
     toast.error("Could not reach the server. Check your connection and try again.", action);
