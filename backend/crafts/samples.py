@@ -1,7 +1,7 @@
 """
-Sample crafts for trying the site: real crafts at their real towns, most with freely licensed
+Sample crafts for trying the site: real crafts at their real towns, each with freely licensed
 photos from Wikimedia Commons (credited in each caption and in sample_data/CREDITS.md). Some are
-added the way everyday users add what they saw somewhere, without photos.
+written the way everyday users add what they saw somewhere.
 
 They belong to sample contributor accounts that cannot log in, so they are easy to find and
 remove again. Loading twice adds nothing.
@@ -140,6 +140,15 @@ def _restore_photos(craft, photos):
                 media.file.storage.save(media.file.name, File(file))
 
 
+def _fill_in_photos(craft, photos):
+    """
+    Gives a sample craft loaded while it had no photos the photos the data file has now. A craft
+    with photos, even ones removed since, is kept as it is.
+    """
+    if photos and not CraftMedia.all_objects.filter(craft=craft, media_type="photo").exists():
+        _add_photos(craft, photos)
+
+
 def _fill_in_parts(craft, item):
     """
     Gives a sample craft loaded before crafts had parts the parts listed for it, with the
@@ -176,6 +185,7 @@ def load_samples():
         if craft is not None:
             if not craft.is_deleted:
                 _restore_photos(craft, item.get("photos", []))
+                _fill_in_photos(craft, item.get("photos", []))
                 _fill_in_parts(craft, item)
                 _fill_in_date(craft, item)
             existing += 1

@@ -31,8 +31,8 @@ def test_the_data_file_is_complete():
         for place in places_of(item):
             assert -90 <= place["latitude"] <= 90 and -180 <= place["longitude"] <= 180
             assert place["address"] and place["city"] and place["country"]
-        # Photos are optional, like for a user who adds a craft they saw somewhere.
-        assert isinstance(item["photos"], list), item["name"]
+        # Every sample shows what the craft looks like.
+        assert item["photos"], item["name"]
         part_names = [part["name"].casefold() for part in item.get("parts", [])]
         assert len(part_names) == len(set(part_names)), item["name"]
         assert all(part["materials"] for part in item.get("parts", [])), item["name"]
@@ -49,8 +49,6 @@ def test_every_photo_is_credited():
     credits = (SAMPLE_DATA / "CREDITS.md").read_text(encoding="utf-8")
     files = {path.name for path in (SAMPLE_DATA / "photos").iterdir()}
     listed = {photo["file"] for item in SAMPLES["crafts"] for photo in item["photos"]}
-
-    assert sum(bool(item["photos"]) for item in SAMPLES["crafts"]) >= 25
 
     assert files == listed
     assert all(name in credits for name in files)
@@ -146,13 +144,16 @@ def test_samples_get_their_dates(api_client):
 
     carpet = Craft.objects.get(name="Uşak carpet")
     sandals = Craft.objects.get(name="Çarık (rawhide sandals)")
-    undated = Craft.objects.get(name="Kente cloth")
+    undated = Craft.objects.get(name="Nazar boncuk")
 
     assert (carpet.date_kind, carpet.date_year, carpet.date_circa) == ("year", 1650, True)
     assert sandals.date_kind == "day" and sandals.date_day.isoformat() == "2025-09-06"
     assert undated.date_kind == "unknown"
     detail = api_client.get(f"/api/v1/crafts/{carpet.id}/").json()["data"]
     assert detail["date"] == {"kind": "year", "year": 1650, "day": None, "circa": True}
+    # Nearly every sample has a date, so the date filters and the timeline have something to show.
+    unknown = [item for item in SAMPLES["crafts"] if "date" not in item]
+    assert 1 <= len(unknown) <= 3
 
 
 def test_loading_again_gives_older_samples_their_dates():
@@ -185,15 +186,34 @@ def test_samples_get_their_practice_status(api_client):
     assert tent.name in {item["name"] for item in found["items"]}
 
 
-def test_samples_without_photos_are_loaded(api_client):
+def test_samples_from_everyday_contributors_are_loaded(api_client):
     call_command("load_sample_crafts")
     craft = Craft.objects.get(name="Heybe from Sütçüler")
 
     detail = api_client.get(f"/api/v1/crafts/{craft.id}/").json()["data"]
 
-    assert detail["media"] == []
     assert detail["author"]["display_name"] == "Zeynep A."
     assert [part["name"] for part in detail["parts"]] == ["Front face", "Back", "Tassels"]
+    assert [media["alt_text"] for media in detail["media"]] == [
+        photo["alt_text"]
+        for photo in next(i for i in SAMPLES["crafts"] if i["name"] == craft.name)["photos"]
+    ]
+
+
+def test_loading_again_gives_samples_without_photos_their_photos():
+    call_command("load_sample_crafts")
+    # As loaded while the sample had no photos.
+    tent = Craft.objects.get(name="Kara çadır (Yörük black tent)")
+    CraftMedia.all_objects.filter(craft=tent).hard_delete()
+    # Photos removed by hand stay removed.
+    spoon = Craft.objects.get(name="Carved wooden spoon")
+    CraftMedia.objects.filter(craft=spoon).delete()
+
+    call_command("load_sample_crafts")
+
+    assert list(tent.media.values_list("file", flat=True)) != []
+    assert tent.media.first().caption.startswith("A Yörük black tent")
+    assert not spoon.media.exists()
 
 
 def test_loading_twice_adds_nothing():

@@ -191,7 +191,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_del_barro_negro23_inakiherrasti.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2015,
+        "circa": true
+      }
     },
     {
       "slug": "usak-carpet",
@@ -330,7 +335,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Image_of_2024_Bonwire_Kente_Festival_21.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2024,
+        "circa": true
+      }
     },
     {
       "slug": "two-grey-hills-rug",
@@ -538,7 +548,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:2015_Smithsonian_folklife_festival_DC_-_Cusco_Weavers_-_03.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2015,
+        "circa": true
+      }
     },
     {
       "slug": "bagru-block-print",
@@ -605,7 +620,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Sari_from_India,_Rajasthan,_Bagru,_Honolulu_Museum_of_Art_3967.1.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1975,
+        "circa": true
+      }
     },
     {
       "slug": "yogyakarta-batik",
@@ -674,7 +694,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Museum_Batik_Yogyakarta_koleksi_batik.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1930,
+        "circa": true
+      }
     },
     {
       "slug": "bukhara-suzani",
@@ -809,7 +834,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_shyrdak.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1990,
+        "circa": true
+      }
     },
     {
       "slug": "haida-totem-pole",
@@ -1053,7 +1083,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Pounamu_mauri_stone_Te_Papa_01.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2000,
+        "circa": true
+      }
     },
     {
       "slug": "eskisehir-meerschaum",
@@ -1199,7 +1234,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Wajima_lacquerware_globe.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1985,
+        "circa": true
+      }
     },
     {
       "slug": "turkish-ebru",
@@ -1267,7 +1307,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Ebru_(Water_Marbling)_Art.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2016,
+        "circa": true
+      }
     },
     {
       "slug": "hon-minoshi",
@@ -1318,7 +1363,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Mino_Washi_Akari_Art_Hall_ac_(2).jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2010,
+        "circa": true
+      }
     },
     {
       "slug": "hopi-coiled-plaque",
@@ -1575,7 +1625,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Traditional_Maasai_beadwork_and_cultural_identity_in_Kajiado_County.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2012,
+        "circa": true
+      }
     },
     {
       "slug": "zuni-silver-turquoise",
@@ -1772,7 +1827,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Gaziantep_Sakl%C4%B1_Konak_Copper_works_museum_in_2014_0994.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1900,
+        "circa": true
+      }
     },
     {
       "slug": "krofofrom-brass",
@@ -2121,7 +2181,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1980,
+        "circa": true
+      }
     },
     {
       "slug": "yoruk-kilim",
@@ -2317,7 +2382,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Weaver_woman_in_Azerbaijan.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2010,
+        "circa": true
+      }
     },
     {
       "slug": "zapotec-rug",
@@ -2385,7 +2455,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:RuginProgressTeotitlan.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2008,
+        "circa": true
+      }
     },
     {
       "slug": "topeng-mask",
@@ -2453,7 +2528,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Tari_Topeng_at_Bangli,_Bali.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1970,
+        "circa": true
+      }
     },
     {
       "slug": "kara-cadir",
@@ -2486,7 +2566,19 @@
         }
       ],
       "author": "zeynep",
-      "photos": [],
+      "photos": [
+        {
+          "file": "kara-cadir-1.jpg",
+          "alt_text": "Black goat-hair tent with gourds and baskets hanging inside and kilims on the floor",
+          "caption": "A Yörük black tent at the Antalya Museum. Photo: Dosseman, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Dosseman",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Antalya_Museum_nomads_tent_4900.jpg"
+          }
+        }
+      ],
       "parts": [
         {
           "name": "Tent cloth",
@@ -2585,7 +2677,30 @@
         }
       ],
       "author": "zeynep",
-      "photos": [],
+      "photos": [
+        {
+          "file": "heybe-1.jpg",
+          "alt_text": "Double saddlebag with two dark red kilim faces with large hooked hexagons, joined by a striped band",
+          "caption": "A double saddlebag (heybe), about 1880, at the Metropolitan Museum of Art. Photo: The Metropolitan Museum of Art, CC0, Wikimedia Commons",
+          "credit": {
+            "author": "The Metropolitan Museum of Art",
+            "license": "CC0",
+            "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "source": "https://commons.wikimedia.org/wiki/File:Double_Saddlebag_(Heybe)_MET_DP700909.jpg"
+          }
+        },
+        {
+          "file": "heybe-2.jpg",
+          "alt_text": "Close view of a red heybe face with green hooked motifs around a white centre",
+          "caption": "Designs on a Turkish saddlebag. Photo: Gukkumavuk, Public domain, Wikimedia Commons",
+          "credit": {
+            "author": "Gukkumavuk",
+            "license": "Public domain",
+            "license_url": "",
+            "source": "https://commons.wikimedia.org/wiki/File:Heybe_detay.jpg"
+          }
+        }
+      ],
       "parts": [
         {
           "name": "Front face",
@@ -2673,7 +2788,30 @@
         }
       ],
       "author": "zeynep",
-      "photos": [],
+      "photos": [
+        {
+          "file": "dosemealti-carpet-1.jpg",
+          "alt_text": "Small wool carpet with a red field, a central medallion, and several borders",
+          "caption": "A 20th-century Döşemealtı carpet at the Antalya Museum. Photo: Dosseman, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Dosseman",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Antalya_museum_D%C3%B6%C5%9Femealt%C4%B1_carpet,_20th_century_4889.jpg"
+          }
+        },
+        {
+          "file": "dosemealti-carpet-2.jpg",
+          "alt_text": "Carpet borders with blue, red, and white hooked stars",
+          "caption": "Detail of a Döşemealtı carpet at the Antalya Museum. Photo: Dosseman, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Dosseman",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Antalya_museum_D%C3%B6%C5%9Femealt%C4%B1_carpet,_20th_century_4893.jpg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 1985,
@@ -2712,7 +2850,35 @@
         }
       ],
       "author": "zeynep",
-      "photos": []
+      "photos": [
+        {
+          "file": "kaval-1.jpg",
+          "alt_text": "Black-and-white photo of a man sitting on a pavement playing a long wooden flute",
+          "caption": "A street musician playing the kaval. Photo: Hidayetgoktas, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Hidayetgoktas",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Kaval_Sokak_Muzigi.jpg"
+          }
+        },
+        {
+          "file": "kaval-2.jpg",
+          "alt_text": "Three long wooden flutes standing side by side",
+          "caption": "A kaval from Türkiye (left) beside two other folk flutes. Photo: Joan, CC BY 3.0, Wikimedia Commons",
+          "credit": {
+            "author": "Joan",
+            "license": "CC BY 3.0",
+            "license_url": "https://creativecommons.org/licenses/by/3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Kaval,_masula_and_fla%C3%BCa_(folkloric_recorders).jpg"
+          }
+        }
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2022,
+        "circa": true
+      }
     },
     {
       "slug": "yagcibedir-carpet",
@@ -2757,7 +2923,30 @@
         }
       ],
       "author": "hatice",
-      "photos": [],
+      "photos": [
+        {
+          "file": "yagcibedir-carpet-1.jpg",
+          "alt_text": "Dark red and navy blue carpets with white star motifs hanging in rows",
+          "caption": "Yağcıbedir carpets in Sındırgı. Photo: Guney84, CC BY 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Guney84",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Yagc%C4%B1bedir_hal%C4%B1lar%C4%B1.jpg"
+          }
+        },
+        {
+          "file": "yagcibedir-carpet-2.jpg",
+          "alt_text": "Two women in headscarves weaving at a loom in front of an old wooden house",
+          "caption": "Women weaving a Yağcıbedir carpet in Balıkesir. Photo: Şevki karaca, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Şevki karaca",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Halidokuma.jpg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 1970,
@@ -2801,7 +2990,19 @@
         }
       ],
       "author": "hatice",
-      "photos": [],
+      "photos": [
+        {
+          "file": "coban-kepenegi-1.jpg",
+          "alt_text": "A felt maker bending over a large sheet of wool felt in a dim workshop",
+          "caption": "A kepenek maker at work in Balıkesir. Photo: Şevki karaca, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Şevki karaca",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Kepenek_ustasi.jpg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 2010,
@@ -2841,7 +3042,19 @@
       ],
       "dimensions": [],
       "author": "hatice",
-      "photos": [],
+      "photos": [
+        {
+          "file": "igne-oyasi-1.jpg",
+          "alt_text": "Edge of a scarf with rows of tiny pink, yellow, and white needle-lace flowers",
+          "caption": "İğne oyası on the edge of a printed scarf. Photo: Murteza 34, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Murteza 34",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%C4%B0%C4%9Fne_Oyas%C4%B1.jpeg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 2024,
@@ -2886,7 +3099,30 @@
         }
       ],
       "author": "mert",
-      "photos": [],
+      "photos": [
+        {
+          "file": "carik-1.jpg",
+          "alt_text": "A pair of pale rawhide sandals gathered around the edges, in a glass case",
+          "caption": "A pair of çarık in a museum case. Photo: Satirdan kahraman, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Satirdan kahraman",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%C3%87ar%C4%B1k.jpg"
+          }
+        },
+        {
+          "file": "carik-2.jpg",
+          "alt_text": "A small reconstructed shoemaker's shop with a low bench and sandals hanging on the walls",
+          "caption": "An Ottoman-era çarık maker's shop at the Samsun City Museum. Photo: Cobija, CC BY-SA 3.0, Wikimedia Commons",
+          "credit": {
+            "author": "Cobija",
+            "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Osmanl%C4%B1_d%C3%B6nemi_%C3%A7ar%C4%B1k%C3%A7%C4%B1_d%C3%BCkkan%C4%B1.JPG"
+          }
+        }
+      ],
       "date": {
         "kind": "day",
         "day": "2025-09-06"
@@ -2927,7 +3163,19 @@
         }
       ],
       "author": "mert",
-      "photos": [],
+      "photos": [
+        {
+          "file": "yoruk-head-ornament-1.jpg",
+          "alt_text": "Engraving of a silver forehead band with three round plaques and rows of hanging coins",
+          "caption": "Silver forehead ornament of a Yörük woman, from Felix von Luschan's 1889 book. Photo: Felix von Luschan, Public domain, Wikimedia Commons",
+          "credit": {
+            "author": "Felix von Luschan",
+            "license": "Public domain",
+            "license_url": "",
+            "source": "https://commons.wikimedia.org/wiki/File:Stirnschmuck_einer_J%C3%BCr%C3%BCkin_Von_Luschan_1889.jpg"
+          }
+        }
+      ],
       "parts": [
         {
           "name": "Chain band",
@@ -3004,10 +3252,38 @@
         }
       ],
       "author": "mert",
-      "photos": [],
+      "photos": [
+        {
+          "file": "tokat-yazma-1.jpg",
+          "alt_text": "Printed cloth with rows of small brown apple-shaped motifs, in a museum case",
+          "caption": "Tokat yazma with the apple pattern (elmalı), Tokat City Museum. Photo: Basak, CC0, Wikimedia Commons",
+          "credit": {
+            "author": "Basak",
+            "license": "CC0",
+            "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "source": "https://commons.wikimedia.org/wiki/File:Tokat_elmal%C4%B1s%C4%B1.jpg"
+          }
+        },
+        {
+          "file": "tokat-yazma-2.jpg",
+          "alt_text": "Carved wooden printing blocks, one stained pink, on a blue shelf",
+          "caption": "Wooden printing blocks for Tokat yazma, Tokat City Museum. Photo: Basak, CC0, Wikimedia Commons",
+          "credit": {
+            "author": "Basak",
+            "license": "CC0",
+            "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "source": "https://commons.wikimedia.org/wiki/File:Tokat_yazmas%C4%B1_kal%C4%B1plar%C4%B1.jpg"
+          }
+        }
+      ],
       "practice_status": {
         "status": "living",
         "source": "Printing workshops are open to visitors in Tokat (visited in 2024)."
+      },
+      "date": {
+        "kind": "year",
+        "year": 2021,
+        "circa": true
       }
     },
     {
@@ -3042,7 +3318,30 @@
         }
       ],
       "author": "mert",
-      "photos": []
+      "photos": [
+        {
+          "file": "wooden-spoon-1.jpg",
+          "alt_text": "An old man in a dark workshop blowing dust off a wooden spoon he is carving",
+          "caption": "A spoon carver at work in Keles, Bursa. Photo: Şevki karaca, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Şevki karaca",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Tahta_ka%C5%9F%C4%B1k_oyma.jpg"
+          }
+        },
+        {
+          "file": "wooden-spoon-2.jpg",
+          "alt_text": "A grandfather showing a boy how to carve wooden spoons outside a village house",
+          "caption": "A grandfather teaching his grandson to carve spoons in Keles. Photo: Şevki karaca, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Şevki karaca",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Dededen_toruna_kasik_oyma.jpg"
+          }
+        }
+      ]
     },
     {
       "slug": "menemen-testi",
@@ -3075,7 +3374,30 @@
         }
       ],
       "author": "emre",
-      "photos": [],
+      "photos": [
+        {
+          "file": "menemen-testi-1.jpg",
+          "alt_text": "A clay water jug with one handle on a museum shelf",
+          "caption": "A clay water jug (su testisi) in a museum. Photo: Satirdan kahraman, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Satirdan kahraman",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Su_testisi.jpg"
+          }
+        },
+        {
+          "file": "menemen-testi-2.jpg",
+          "alt_text": "A woman sitting in a stone doorway among unfired clay pots and pans",
+          "caption": "A potter with unfired clay pots in Türkiye. Photo: Turpcan, CC BY-SA 4.0, Wikimedia Commons",
+          "credit": {
+            "author": "Turpcan",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%C3%87%C3%B6mlek_Yap%C4%B1m%C4%B1.jpg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 2025,
@@ -3114,7 +3436,19 @@
         }
       ],
       "author": "emre",
-      "photos": [],
+      "photos": [
+        {
+          "file": "hasir-bilezik-1.jpg",
+          "alt_text": "A gold mesh collar and wide woven metal bracelets on a dark blue display",
+          "caption": "Hasır bracelets and a necklace on display. Photo: aokaratekin, CC BY-SA 3.0, Wikimedia Commons",
+          "credit": {
+            "author": "aokaratekin",
+            "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Has%C4%B1r_Bilezik_-www.aliaga.gov.tr_-_panoramio.jpg"
+          }
+        }
+      ],
       "date": {
         "kind": "year",
         "year": 1990,
