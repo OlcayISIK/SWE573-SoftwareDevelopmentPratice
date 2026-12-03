@@ -4,7 +4,7 @@ import pytest
 from django.core.management import CommandError, call_command
 
 from accounts.models import User
-from crafts.models import Craft, CraftMedia, CraftPart, Material, Tool
+from crafts.models import Craft, CraftMedia, CraftPart, Material, PracticeStatusChange, Tool
 from crafts.samples import SAMPLE_DATA, read_samples, sample_email
 
 pytestmark = pytest.mark.django_db
@@ -31,7 +31,8 @@ def test_the_data_file_is_complete():
         for place in places_of(item):
             assert -90 <= place["latitude"] <= 90 and -180 <= place["longitude"] <= 180
             assert place["address"] and place["city"] and place["country"]
-        assert item["photos"], item["name"]
+        # Photos are optional, like for a user who adds a craft they saw somewhere.
+        assert isinstance(item["photos"], list), item["name"]
         part_names = [part["name"].casefold() for part in item.get("parts", [])]
         assert len(part_names) == len(set(part_names)), item["name"]
         assert all(part["materials"] for part in item.get("parts", [])), item["name"]
@@ -48,6 +49,8 @@ def test_every_photo_is_credited():
     credits = (SAMPLE_DATA / "CREDITS.md").read_text(encoding="utf-8")
     files = {path.name for path in (SAMPLE_DATA / "photos").iterdir()}
     listed = {photo["file"] for item in SAMPLES["crafts"] for photo in item["photos"]}
+
+    assert sum(bool(item["photos"]) for item in SAMPLES["crafts"]) >= 25
 
     assert files == listed
     assert all(name in credits for name in files)
@@ -114,8 +117,10 @@ def test_samples_made_of_parts_get_their_parts(api_client):
     assert parts_of(detail) == [("Setting", ["Silver"]), ("Inlaid stones", ["Coral", "Turquoise"])]
     found = api_client.get("/api/v1/crafts/", {"search": "turquoise"}).json()["data"]["items"]
     assert "Zuni jewelry" in {item["name"] for item in found}
+    with_parts = sum(bool(item.get("parts")) for item in SAMPLES["crafts"])
     assert (
-        CraftPart.objects.filter(craft__in=sample_crafts()).values("craft").distinct().count() == 5
+        CraftPart.objects.filter(craft__in=sample_crafts()).values("craft").distinct().count()
+        == with_parts
     )
 
 
@@ -134,6 +139,61 @@ def test_loading_again_gives_older_samples_their_parts():
     assert list(craft.materials.all()) == []
     assert list(craft.parts.values_list("name", flat=True)) == ["Vessel", "Inner lining"]
     assert list(kept.parts.values_list("name", flat=True)) == ["Setting"]
+
+
+def test_samples_get_their_dates(api_client):
+    call_command("load_sample_crafts")
+
+    carpet = Craft.objects.get(name="Uşak carpet")
+    sandals = Craft.objects.get(name="Çarık (rawhide sandals)")
+    undated = Craft.objects.get(name="Kente cloth")
+
+    assert (carpet.date_kind, carpet.date_year, carpet.date_circa) == ("year", 1650, True)
+    assert sandals.date_kind == "day" and sandals.date_day.isoformat() == "2025-09-06"
+    assert undated.date_kind == "unknown"
+    detail = api_client.get(f"/api/v1/crafts/{carpet.id}/").json()["data"]
+    assert detail["date"] == {"kind": "year", "year": 1650, "day": None, "circa": True}
+
+
+def test_loading_again_gives_older_samples_their_dates():
+    call_command("load_sample_crafts")
+    # As loaded before the samples had dates.
+    Craft.objects.filter(name__in=["Uşak carpet", "Zuni jewelry"]).update(
+        date_kind="unknown", date_year=None, date_circa=False
+    )
+    # A date set since then, for example by an admin, is kept.
+    kept = Craft.objects.get(name="Zuni jewelry")
+    kept.date_kind, kept.date_year = "year", 1910
+    kept.save()
+
+    call_command("load_sample_crafts")
+
+    carpet = Craft.objects.get(name="Uşak carpet")
+    kept.refresh_from_db()
+    assert (carpet.date_kind, carpet.date_year) == ("year", 1650)
+    assert (kept.date_year, kept.date_circa) == (1910, False)
+
+
+def test_samples_get_their_practice_status(api_client):
+    call_command("load_sample_crafts")
+    tent = Craft.objects.get(name="Kara çadır (Yörük black tent)")
+
+    assert tent.practice_status == "endangered"
+    assert "Gülnar" in tent.practice_status_source
+    assert PracticeStatusChange.objects.filter(craft=tent, new_status="endangered").exists()
+    found = api_client.get("/api/v1/crafts/", {"practice_status": "endangered"}).json()["data"]
+    assert tent.name in {item["name"] for item in found["items"]}
+
+
+def test_samples_without_photos_are_loaded(api_client):
+    call_command("load_sample_crafts")
+    craft = Craft.objects.get(name="Heybe from Sütçüler")
+
+    detail = api_client.get(f"/api/v1/crafts/{craft.id}/").json()["data"]
+
+    assert detail["media"] == []
+    assert detail["author"]["display_name"] == "Zeynep A."
+    assert [part["name"] for part in detail["parts"]] == ["Front face", "Back", "Tassels"]
 
 
 def test_loading_twice_adds_nothing():
