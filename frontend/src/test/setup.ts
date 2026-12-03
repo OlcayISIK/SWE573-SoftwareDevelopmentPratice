@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";
 
+import { serverStatus } from "@/api/serverStatus";
 import { session } from "@/api/session";
 import { toast } from "@/lib/toast";
 
@@ -35,6 +36,7 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   session.clear();
+  serverStatus.reset();
   toast.clear();
   localStorage.clear();
 });

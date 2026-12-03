@@ -30,7 +30,7 @@ interface Envelope<T> {
   errors?: Record<string, unknown>;
 }
 
-function isEnvelope(body: unknown): body is Envelope<unknown> {
+export function isEnvelope(body: unknown): body is Envelope<unknown> {
   return typeof body === "object" && body !== null && "success" in body && "data" in body;
 }
 
