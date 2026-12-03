@@ -1,6 +1,7 @@
 """
-Sample crafts for trying the site: real crafts at their real towns, with freely licensed photos
-from Wikimedia Commons (credited in each caption and in sample_data/CREDITS.md).
+Sample crafts for trying the site: real crafts at their real towns, most with freely licensed
+photos from Wikimedia Commons (credited in each caption and in sample_data/CREDITS.md). Some are
+added the way everyday users add what they saw somewhere, without photos.
 
 They belong to sample contributor accounts that cannot log in, so they are easy to find and
 remove again. Loading twice adds nothing.
@@ -17,6 +18,7 @@ from accounts.models import User
 
 from . import services
 from .models import Category, Craft, CraftMedia, CraftType, Culture, Material, Tool
+from .serializers import CraftDateSerializer
 
 SAMPLE_DATA = Path(__file__).resolve().parent / "sample_data"
 
@@ -78,8 +80,20 @@ def _part(item):
     }
 
 
+def _date(item):
+    """
+    The craft fields for the sample's date, such as {"kind": "year", "year": 1650, "circa": true},
+    checked like a date sent to the API. A sample without a date has an unknown date.
+    """
+    serializer = CraftDateSerializer(data=item.get("date", {"kind": "unknown"}))
+    if not serializer.is_valid():
+        raise SampleDataError(f"Invalid date for {item['name']}: {serializer.errors}")
+    return serializer.validated_data
+
+
 def _craft_fields(item):
     category = _lookup(Category, slug=item["category"])
+    status = item.get("practice_status", {})
     return {
         "name": item["name"],
         "category": category,
@@ -92,8 +106,11 @@ def _craft_fields(item):
         "places": [_place(place) for place in item.get("places", [item])],
         "description": item["description"],
         "story": item.get("story", ""),
+        "date": _date(item),
         "colors": item["colors"],
         "attributes": {"dimensions": item["dimensions"]} if item["dimensions"] else {},
+        "practice_status": status.get("status", Craft.PracticeStatus.UNKNOWN),
+        "practice_status_source": status.get("source", ""),
     }
 
 
@@ -134,6 +151,18 @@ def _fill_in_parts(craft, item):
     services.set_parts(craft, [_part(part) for part in item["parts"]])
 
 
+def _fill_in_date(craft, item):
+    """
+    Gives a sample craft loaded while its date was unknown the date the data file has now. A
+    date that is already set, for example by an admin, is kept.
+    """
+    if "date" not in item or craft.date_kind != Craft.DateKind.UNKNOWN:
+        return
+    for field, value in _date(item).items():
+        setattr(craft, field, value)
+    craft.save(update_fields=["date_kind", "date_year", "date_day", "date_circa", "updated_at"])
+
+
 @transaction.atomic
 def load_samples():
     """Adds the sample crafts that are not there yet. Returns (added, already there)."""
@@ -146,12 +175,13 @@ def load_samples():
         craft = Craft.all_objects.filter(author=author, name=item["name"]).first()
         if craft is not None:
             if not craft.is_deleted:
-                _restore_photos(craft, item["photos"])
+                _restore_photos(craft, item.get("photos", []))
                 _fill_in_parts(craft, item)
+                _fill_in_date(craft, item)
             existing += 1
             continue
         craft = services.publish_craft(author=author, data=_craft_fields(item))
-        _add_photos(craft, item["photos"])
+        _add_photos(craft, item.get("photos", []))
         added += 1
     return added, existing
 
