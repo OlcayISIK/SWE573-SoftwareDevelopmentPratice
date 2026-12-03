@@ -29,6 +29,26 @@
       "display_name": "Sample Contributor (Europe)",
       "city": "Jokkmokk",
       "country": "Sweden"
+    },
+    "zeynep": {
+      "display_name": "Zeynep A.",
+      "city": "Antalya",
+      "country": "Türkiye"
+    },
+    "mert": {
+      "display_name": "Mert Y.",
+      "city": "Ankara",
+      "country": "Türkiye"
+    },
+    "hatice": {
+      "display_name": "Hatice D.",
+      "city": "Balıkesir",
+      "country": "Türkiye"
+    },
+    "emre": {
+      "display_name": "Emre K.",
+      "city": "İzmir",
+      "country": "Türkiye"
     }
   },
   "crafts": [
@@ -104,7 +124,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCtahya_%C3%A7inili_cami.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1750,
+        "circa": true
+      }
     },
     {
       "slug": "barro-negro",
@@ -234,7 +259,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Carpet_Museum_U%C5%9Fak_%C5%9Fintemani_carpet_in_2015_5454.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1650,
+        "circa": true
+      }
     },
     {
       "slug": "kente-cloth",
@@ -366,7 +396,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Two_Grey_Hills_Trading_Post,_Navajo_Nation_(NM).jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1950,
+        "circa": true
+      }
     },
     {
       "slug": "guna-mola",
@@ -431,7 +466,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Mola_by_Kuna_women,_Playon_Chico.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1960,
+        "circa": true
+      }
     },
     {
       "slug": "chinchero-weaving",
@@ -699,7 +739,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Boukhara-Brodeur_de_suzani_(1).jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1840,
+        "circa": true
+      }
     },
     {
       "slug": "kyrgyz-shyrdak",
@@ -826,7 +871,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Haida_house_totem_pole_regalia_Haina_1888_RCBM_AA-00073.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1880,
+        "circa": true
+      }
     },
     {
       "slug": "ainu-robe",
@@ -885,7 +935,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Exhibitions_in_the_Nibutani_Ainu_Culture_Museum,_April_2023_08.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1900,
+        "circa": true
+      }
     },
     {
       "slug": "kinngait-soapstone",
@@ -934,7 +989,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Legendary_figure,_Cape_Dorset,_Canada,_Inuit_people,_green_serpentine,_HAA.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1975,
+        "circa": true
+      }
     },
     {
       "slug": "hokitika-pounamu",
@@ -1052,7 +1112,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Eski%C5%9Fehir_Meerschaum_Museum_in_2012_1643.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1920,
+        "circa": true
+      }
     },
     {
       "slug": "wajima-nuri",
@@ -1313,7 +1378,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Hopi_basket_weaver,_Koch-ye-amp-se,_at_Mishongnovi,_Arizona,_ca.1897_(CHS-4739).jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1900,
+        "circa": true
+      }
     },
     {
       "slug": "maori-kete",
@@ -1375,7 +1445,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Group_of_Maori_women_weaving_flax_baskets_(kete),_at_Rangiahua,_1918._ATLIB_297992.png"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1920,
+        "circa": true
+      }
     },
     {
       "slug": "ndebele-beadwork",
@@ -1435,7 +1510,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Little_world,_Aichi_prefecture_-_African_plaza_-_Frontal_apron_for_mother_generation_women_-_%22iphoto%22_-_Ndebele_people_in_South_Africa_-_Collected_in_2001.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1960,
+        "circa": true
+      }
     },
     {
       "slug": "maasai-beadwork",
@@ -1514,6 +1594,13 @@
           "name": "Setting",
           "materials": [
             "Silver"
+          ],
+          "tools": [
+            "Jeweller's saw",
+            "Soldering torch"
+          ],
+          "colors": [
+            "#c0c0c0"
           ]
         },
         {
@@ -1521,6 +1608,13 @@
           "materials": [
             "Turquoise",
             "Coral"
+          ],
+          "tools": [
+            "File"
+          ],
+          "colors": [
+            "#40c4b5",
+            "#c1121f"
           ]
         }
       ],
@@ -1567,7 +1661,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:189X_Silberbrosche_Zuni_anagoria.JPG"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1895,
+        "circa": true
+      }
     },
     {
       "slug": "gaziantep-copper",
@@ -1587,12 +1686,42 @@
           "name": "Vessel",
           "materials": [
             "Copper"
+          ],
+          "tools": [
+            "Hammer",
+            "Anvil",
+            "Chasing tools"
+          ],
+          "colors": [
+            "#b87333"
+          ],
+          "dimensions": [
+            {
+              "type": "diameter",
+              "value": 30,
+              "unit": "cm"
+            },
+            {
+              "type": "height",
+              "value": 12,
+              "unit": "cm"
+            }
           ]
         },
         {
           "name": "Inner lining",
           "materials": [
             "Tin"
+          ],
+          "colors": [
+            "#c0c0c0"
+          ],
+          "dimensions": [
+            {
+              "type": "thickness",
+              "value": 0.5,
+              "unit": "mm"
+            }
           ]
         }
       ],
@@ -1703,7 +1832,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Akan_MHNT.ETH.2010.25.017.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1800,
+        "circa": true
+      }
     },
     {
       "slug": "nazar-boncuk",
@@ -1841,7 +1975,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Sami_reindeer_fur_shoes,_Siida_Museum,_Inari,_Finland_(2)_(35849373974).jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1930,
+        "circa": true
+      }
     },
     {
       "slug": "lakota-parfleche",
@@ -1918,7 +2057,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Lakota_parfleche_exhibit_-_National_Museum_of_the_American_Indian.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1880,
+        "circa": true
+      }
     },
     {
       "slug": "morin-khuur",
@@ -2046,7 +2190,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Ankara_Displays_in_Ankara_Vak%C4%B1f_Eserleri_M%C3%BCzesi_Kilim_from_Mut_in_2012_01.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1870,
+        "circa": true
+      }
     },
     {
       "slug": "konya-kilim",
@@ -2105,7 +2254,12 @@
             "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Former_Mint_Kilim_exposition_Large_kilim._Probably_from_the_Konya_region_in_2003_02.jpg"
           }
         }
-      ]
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1900,
+        "circa": true
+      }
     },
     {
       "slug": "azerbaijani-kilim",
@@ -2300,6 +2454,676 @@
           }
         }
       ]
+    },
+    {
+      "slug": "kara-cadir",
+      "name": "Kara çadır (Yörük black tent)",
+      "category": "textiles",
+      "craft_type": "Handwoven cloth",
+      "culture": "Yörük",
+      "tools": [
+        "Loom",
+        "Drop spindle"
+      ],
+      "materials": [],
+      "address": "Gülnar, Mersin, Türkiye",
+      "city": "Gülnar",
+      "country": "Türkiye",
+      "latitude": 36.34122,
+      "longitude": 33.40214,
+      "description": "We walked up to a yayla above Gülnar last summer and a family was living in a black goat-hair tent next to their flock. The roof is sewn together from long strips about two hand spans wide, woven on a ground loom. The woman told us the hair swells when it rains, so the tent does not leak, and in the heat the gaps let the air through.",
+      "story": "They said a tent cloth lasts many years and only the worn strips are replaced, so one tent has strips of different ages. Fewer families go up to the yayla each year, and most now have a house in the village as well.",
+      "colors": [
+        "#1f1b18",
+        "#3b332c",
+        "#8a6a45"
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 8,
+          "unit": "m"
+        }
+      ],
+      "author": "zeynep",
+      "photos": [],
+      "parts": [
+        {
+          "name": "Tent cloth",
+          "materials": [
+            "Goat hair"
+          ],
+          "tools": [
+            "Loom",
+            "Drop spindle"
+          ],
+          "colors": [
+            "#1f1b18"
+          ],
+          "dimensions": [
+            {
+              "type": "width",
+              "value": 60,
+              "unit": "cm"
+            }
+          ]
+        },
+        {
+          "name": "Poles",
+          "materials": [
+            "Juniper wood"
+          ],
+          "tools": [
+            "Adze"
+          ],
+          "colors": [
+            "#8a6a45"
+          ],
+          "dimensions": [
+            {
+              "type": "length",
+              "value": 2.5,
+              "unit": "m"
+            }
+          ]
+        },
+        {
+          "name": "Ropes",
+          "materials": [
+            "Goat hair"
+          ],
+          "colors": [
+            "#3b332c"
+          ]
+        }
+      ],
+      "date": {
+        "kind": "year",
+        "year": 2018,
+        "circa": true
+      },
+      "practice_status": {
+        "status": "endangered",
+        "source": "Seen at a yayla above Gülnar in July 2025; the family said only a few households in the area still weave tent cloth."
+      }
+    },
+    {
+      "slug": "sutculer-heybe",
+      "name": "Heybe from Sütçüler",
+      "category": "textiles",
+      "craft_type": "Kilim",
+      "culture": "Yörük",
+      "tools": [
+        "Loom",
+        "Beater comb",
+        "Drop spindle"
+      ],
+      "materials": [],
+      "address": "Sütçüler, Isparta, Türkiye",
+      "city": "Sütçüler",
+      "country": "Türkiye",
+      "latitude": 37.49717,
+      "longitude": 30.98278,
+      "description": "A double saddlebag my husband's grandmother wove before she married. The front of each bag is a kilim with small hooked diamonds; the back is plain goat hair, which is stronger. It hung over the donkey when the family moved between the village and the yayla.",
+      "story": "In the family they say every girl wove her own heybe for her trousseau, so the patterns tell you which family it came from. Ours still has the blue bead she sewed on the tassel against the evil eye.",
+      "colors": [
+        "#9e2b25",
+        "#2b3a67",
+        "#e8dcc2",
+        "#4a3f35"
+      ],
+      "dimensions": [
+        {
+          "type": "width",
+          "value": 45,
+          "unit": "cm"
+        },
+        {
+          "type": "length",
+          "value": 120,
+          "unit": "cm"
+        }
+      ],
+      "author": "zeynep",
+      "photos": [],
+      "parts": [
+        {
+          "name": "Front face",
+          "materials": [
+            "Wool",
+            "Madder",
+            "Indigo"
+          ],
+          "tools": [
+            "Loom",
+            "Beater comb"
+          ],
+          "colors": [
+            "#9e2b25",
+            "#2b3a67",
+            "#e8dcc2"
+          ]
+        },
+        {
+          "name": "Back",
+          "materials": [
+            "Goat hair"
+          ],
+          "colors": [
+            "#4a3f35"
+          ]
+        },
+        {
+          "name": "Tassels",
+          "materials": [
+            "Wool"
+          ],
+          "colors": [
+            "#c8553d"
+          ]
+        }
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1965,
+        "circa": true
+      }
+    },
+    {
+      "slug": "dosemealti-carpet",
+      "name": "Döşemealtı carpet",
+      "category": "textiles",
+      "craft_type": "Carpet",
+      "culture": "Yörük",
+      "tools": [
+        "Loom",
+        "Knotting knife",
+        "Beater comb",
+        "Shears"
+      ],
+      "materials": [
+        "Wool",
+        "Madder",
+        "Walnut husk",
+        "Indigo"
+      ],
+      "address": "Döşemealtı, Antalya, Türkiye",
+      "city": "Döşemealtı",
+      "country": "Türkiye",
+      "latitude": 37.02623,
+      "longitude": 30.59897,
+      "description": "Hand-knotted wool carpet from the villages north of Antalya. This one was at my aunt's house: a dark red ground with rows of small octagons and a wide border, and the wool is thick and a little shiny. The knots are tied by hand on an upright loom and cut with a small knife.",
+      "story": "",
+      "colors": [
+        "#7d1f1f",
+        "#1d2b4f",
+        "#d9b26f",
+        "#f0e6d2"
+      ],
+      "dimensions": [
+        {
+          "type": "width",
+          "value": 120,
+          "unit": "cm"
+        },
+        {
+          "type": "length",
+          "value": 180,
+          "unit": "cm"
+        }
+      ],
+      "author": "zeynep",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 1985,
+        "circa": true
+      }
+    },
+    {
+      "slug": "elmali-kaval",
+      "name": "Kaval (shepherd's flute)",
+      "category": "musical-instruments",
+      "craft_type": "Flute",
+      "culture": "Yörük",
+      "tools": [
+        "Hand drill",
+        "Carving knife"
+      ],
+      "materials": [
+        "Hardwood"
+      ],
+      "address": "Elmalı, Antalya, Türkiye",
+      "city": "Elmalı",
+      "country": "Türkiye",
+      "latitude": 36.73727,
+      "longitude": 29.91756,
+      "description": "A long end-blown wooden flute. A shepherd near Elmalı played it for us while the sheep were resting. It has seven holes on top and one underneath, and he said he made it himself from a branch, burning out the inside with a hot rod.",
+      "story": "He said a shepherd plays to keep himself company, and the flock knows his tune. Some of the melodies are the same ones sung at weddings in the village.",
+      "colors": [
+        "#a07850",
+        "#5c3d24"
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 70,
+          "unit": "cm"
+        }
+      ],
+      "author": "zeynep",
+      "photos": []
+    },
+    {
+      "slug": "yagcibedir-carpet",
+      "name": "Yağcıbedir carpet",
+      "category": "textiles",
+      "craft_type": "Carpet",
+      "culture": "Yörük",
+      "tools": [
+        "Loom",
+        "Knotting knife",
+        "Beater comb",
+        "Drop spindle",
+        "Dye pot"
+      ],
+      "materials": [
+        "Wool",
+        "Madder",
+        "Indigo"
+      ],
+      "address": "Sındırgı, Balıkesir, Türkiye",
+      "city": "Sındırgı",
+      "country": "Türkiye",
+      "latitude": 39.24013,
+      "longitude": 28.17615,
+      "description": "Small wool carpets woven by the Yağcıbedir Yörük families in the villages around Sındırgı. They are dark: deep red and navy blue with white outlines, and the motifs are stars and hooked shapes in a long middle panel. My grandmother's prayer rug is one of these.",
+      "story": "My grandmother learned from her mother and wove until her eyes got weak. She said you could tell a Yağcıbedir carpet from far away because of how dark it is.",
+      "colors": [
+        "#5e1414",
+        "#18234a",
+        "#f2efe8"
+      ],
+      "dimensions": [
+        {
+          "type": "width",
+          "value": 90,
+          "unit": "cm"
+        },
+        {
+          "type": "length",
+          "value": 140,
+          "unit": "cm"
+        }
+      ],
+      "author": "hatice",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 1970,
+        "circa": true
+      },
+      "practice_status": {
+        "status": "living",
+        "source": "New ones are sold at the weekly market in Sındırgı (seen in 2025)."
+      }
+    },
+    {
+      "slug": "coban-kepenegi",
+      "name": "Çoban kepeneği (shepherd's felt cape)",
+      "category": "textiles",
+      "craft_type": "Felt",
+      "culture": "Turkish",
+      "tools": [
+        "Wool bow",
+        "Reed mat"
+      ],
+      "materials": [
+        "Wool",
+        "Soap"
+      ],
+      "address": "Afyonkarahisar, Türkiye",
+      "city": "Afyonkarahisar",
+      "country": "Türkiye",
+      "latitude": 38.75667,
+      "longitude": 30.54333,
+      "description": "A thick, stiff cape of felted wool with square shoulders that stands up on its own. It keeps out rain and cold, and the shepherd sleeps on it at night. I saw a felt maker in Afyon rolling the wet wool in a reed mat and stamping on it for hours.",
+      "story": "",
+      "colors": [
+        "#efe7d6",
+        "#8b7d6b"
+      ],
+      "dimensions": [
+        {
+          "type": "height",
+          "value": 120,
+          "unit": "cm"
+        }
+      ],
+      "author": "hatice",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 2010,
+        "circa": true
+      },
+      "practice_status": {
+        "status": "endangered",
+        "source": "The felt maker I met in Afyonkarahisar in 2024 said only a few workshops in the city still make kepenek."
+      }
+    },
+    {
+      "slug": "bayramic-oyasi",
+      "name": "İğne oyası from Bayramiç",
+      "category": "textiles",
+      "craft_type": "Lace",
+      "culture": "Turkish",
+      "tools": [
+        "Needle",
+        "Scissors"
+      ],
+      "materials": [
+        "Silk",
+        "Cotton"
+      ],
+      "address": "Bayramiç, Çanakkale, Türkiye",
+      "city": "Bayramiç",
+      "country": "Türkiye",
+      "latitude": 39.81021,
+      "longitude": 26.61099,
+      "description": "Tiny flowers made with only a needle and knotted thread, sewn on the edge of a headscarf. I bought a scarf from a woman at the Bayramiç market. Each flower is smaller than a fingernail and the petals stand up on their own.",
+      "story": "She said the flowers used to carry messages: a certain flower on the scarf could show that a woman was engaged, or sad, or angry with her husband.",
+      "colors": [
+        "#d6336c",
+        "#f6c445",
+        "#3a7d44",
+        "#ffffff"
+      ],
+      "dimensions": [],
+      "author": "hatice",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 2024,
+        "circa": false
+      },
+      "practice_status": {
+        "status": "living",
+        "source": "Sold by the women who make them at the Bayramiç market (2025)."
+      }
+    },
+    {
+      "slug": "kozan-carik",
+      "name": "Çarık (rawhide sandals)",
+      "category": "leatherwork",
+      "craft_type": "Footwear",
+      "culture": "Turkish",
+      "tools": [
+        "Awl",
+        "Skiving knife",
+        "Stitching needle"
+      ],
+      "materials": [
+        "Cowhide",
+        "Waxed thread"
+      ],
+      "address": "Kozan, Adana, Türkiye",
+      "city": "Kozan",
+      "country": "Türkiye",
+      "latitude": 37.45504,
+      "longitude": 35.81573,
+      "description": "Simple shoes cut from one piece of rawhide, gathered around the foot with a thong. An old man in a small shop in Kozan made a pair while we waited: he soaked the hide, cut it around a paper pattern, and pierced the holes with an awl.",
+      "story": "He said villagers wore çarık in the fields until rubber shoes came, and now people buy them for folk dance groups or to hang on the wall.",
+      "colors": [
+        "#8b5a2b",
+        "#c19a6b"
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 27,
+          "unit": "cm"
+        }
+      ],
+      "author": "mert",
+      "photos": [],
+      "date": {
+        "kind": "day",
+        "day": "2025-09-06"
+      },
+      "practice_status": {
+        "status": "endangered",
+        "source": "The maker in Kozan said he is one of the last çarık makers in the district (2025)."
+      }
+    },
+    {
+      "slug": "silifke-yoruk-silver",
+      "name": "Yörük silver head ornament",
+      "category": "jewelry",
+      "craft_type": "Silver jewelry",
+      "culture": "Yörük",
+      "tools": [
+        "Jeweller's saw",
+        "Pliers",
+        "Soldering torch"
+      ],
+      "materials": [],
+      "address": "Silifke, Mersin, Türkiye",
+      "city": "Silifke",
+      "country": "Türkiye",
+      "latitude": 36.37779,
+      "longitude": 33.93441,
+      "description": "A band of silver chains worn across the forehead, with small coin-like pendants and red coral beads. I saw it in an antique shop in Silifke. The seller said Yörük brides wore it on their wedding day and the pendants jingle when they walk.",
+      "story": "",
+      "colors": [
+        "#c0c0c0",
+        "#e2583e"
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 40,
+          "unit": "cm"
+        }
+      ],
+      "author": "mert",
+      "photos": [],
+      "parts": [
+        {
+          "name": "Chain band",
+          "materials": [
+            "Silver"
+          ],
+          "tools": [
+            "Pliers",
+            "Soldering torch"
+          ],
+          "colors": [
+            "#c0c0c0"
+          ]
+        },
+        {
+          "name": "Pendants",
+          "materials": [
+            "Silver",
+            "Coral"
+          ],
+          "tools": [
+            "Jeweller's saw"
+          ],
+          "colors": [
+            "#c0c0c0",
+            "#e2583e"
+          ]
+        }
+      ],
+      "date": {
+        "kind": "year",
+        "year": 1920,
+        "circa": true
+      }
+    },
+    {
+      "slug": "tokat-yazma",
+      "name": "Tokat yazma",
+      "category": "textiles",
+      "craft_type": "Block printing",
+      "culture": "Turkish",
+      "tools": [
+        "Carved wooden block",
+        "Printing table",
+        "Dye vat"
+      ],
+      "materials": [
+        "Cotton",
+        "Natural dyes",
+        "Mordant"
+      ],
+      "address": "Tokat, Türkiye",
+      "city": "Tokat",
+      "country": "Türkiye",
+      "latitude": 40.31389,
+      "longitude": 36.55444,
+      "description": "Cotton headscarves and tablecloths printed by hand with carved pear-wood blocks. In a workshop near the old bazaar the printer pressed each block down and hit it with his fist, one colour after another, lining up the pattern by eye.",
+      "story": "",
+      "colors": [
+        "#b22222",
+        "#1b1b1b",
+        "#f5f0e1"
+      ],
+      "dimensions": [
+        {
+          "type": "width",
+          "value": 90,
+          "unit": "cm"
+        },
+        {
+          "type": "length",
+          "value": 90,
+          "unit": "cm"
+        }
+      ],
+      "author": "mert",
+      "photos": [],
+      "practice_status": {
+        "status": "living",
+        "source": "Printing workshops are open to visitors in Tokat (visited in 2024)."
+      }
+    },
+    {
+      "slug": "kastamonu-wooden-spoon",
+      "name": "Carved wooden spoon",
+      "category": "woodwork",
+      "craft_type": "Carving",
+      "culture": "Turkish",
+      "tools": [
+        "Carving knife",
+        "Gouge",
+        "Rasp"
+      ],
+      "materials": [
+        "Boxwood"
+      ],
+      "address": "Kastamonu, Türkiye",
+      "city": "Kastamonu",
+      "country": "Türkiye",
+      "latitude": 41.37805,
+      "longitude": 33.77528,
+      "description": "Soup spoons carved from boxwood, sold on a cloth at the Kastamonu Saturday market. The handles have a small carved knot at the end. The man selling them said boxwood does not crack in hot soup and does not taste of wood.",
+      "story": "",
+      "colors": [
+        "#e3c48a"
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 20,
+          "unit": "cm"
+        }
+      ],
+      "author": "mert",
+      "photos": []
+    },
+    {
+      "slug": "menemen-testi",
+      "name": "Menemen testi (clay water jug)",
+      "category": "ceramics",
+      "craft_type": "Pottery",
+      "culture": "Turkish",
+      "tools": [
+        "Potter's wheel",
+        "Kiln"
+      ],
+      "materials": [
+        "Clay"
+      ],
+      "address": "Menemen, İzmir, Türkiye",
+      "city": "Menemen",
+      "country": "Türkiye",
+      "latitude": 38.60754,
+      "longitude": 27.06938,
+      "description": "A plain red clay water jug with one handle and a narrow neck, bought from a roadside potter's stall on the way out of Menemen. The clay is not glazed, so water seeps through a little and keeps cool in summer.",
+      "story": "",
+      "colors": [
+        "#b5563a"
+      ],
+      "dimensions": [
+        {
+          "type": "height",
+          "value": 35,
+          "unit": "cm"
+        }
+      ],
+      "author": "emre",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 2025,
+        "circa": false
+      }
+    },
+    {
+      "slug": "trabzon-hasir-bilezik",
+      "name": "Hasır bilezik (woven gold bracelet)",
+      "category": "metalwork",
+      "craft_type": "Filigree",
+      "culture": "Turkish",
+      "tools": [
+        "Drawplate",
+        "Pliers",
+        "Tweezers"
+      ],
+      "materials": [
+        "Gold"
+      ],
+      "address": "Trabzon, Türkiye",
+      "city": "Trabzon",
+      "country": "Türkiye",
+      "latitude": 41.00145,
+      "longitude": 39.7178,
+      "description": "A soft, flexible bracelet knitted from very fine gold wire, so it looks like a woven straw mat. My mother got hers in Trabzon when she married. The jeweller said the wire is drawn thinner than a hair and knitted by hand.",
+      "story": "",
+      "colors": [
+        "#d4af37"
+      ],
+      "dimensions": [
+        {
+          "type": "width",
+          "value": 2,
+          "unit": "cm"
+        }
+      ],
+      "author": "emre",
+      "photos": [],
+      "date": {
+        "kind": "year",
+        "year": 1990,
+        "circa": true
+      },
+      "practice_status": {
+        "status": "living",
+        "source": "Made and sold by jewellers in Trabzon's old bazaar (2025)."
+      }
     }
   ]
 }

@@ -9,7 +9,12 @@ import { loadDraft } from "@/features/crafts/form/useDraft";
 import type { CraftType } from "@/features/crafts/types";
 import { expectNoA11yViolations } from "@/test/axe";
 import { makeCraftDetail, makeUser, signedIn } from "@/test/fixtures";
-import { craftTypes, kutahya, materials as materialItems } from "@/test/handlers";
+import {
+  craftTypes,
+  kutahya,
+  materials as materialItems,
+  tools as toolItems,
+} from "@/test/handlers";
 import { API, fail, ok } from "@/test/http";
 import { renderRoute } from "@/test/render";
 import { server } from "@/test/server";
@@ -719,6 +724,45 @@ describe("parts", () => {
     });
   }, 15_000);
 
+  test("a part is sent with its own tools, dimensions, and colors", async () => {
+    server.use(...signedIn());
+    const { created } = publishHandlers();
+    renderRoute("/crafts/new");
+    await fillRequiredFields();
+
+    await userEvent.click(screen.getByRole("button", { name: "Add a part" }));
+    await userEvent.type(screen.getByLabelText("Part name"), "Body");
+    const body = screen.getByRole("group", { name: "Body" });
+    await userEvent.click(within(body).getByRole("checkbox", { name: "Clay" }));
+    const bodyTools = within(body).getByRole("group", { name: "Tools for Body (optional)" });
+    await userEvent.click(within(bodyTools).getByRole("checkbox", { name: "Kiln" }));
+    await userEvent.click(within(body).getByRole("button", { name: "Add a dimension" }));
+    await userEvent.type(within(body).getByLabelText("Amount"), "12");
+    await userEvent.click(within(body).getByRole("button", { name: "Add a color" }));
+    await userEvent.type(within(body).getByLabelText("Color code"), "red");
+    // The tools of the whole craft are kept apart from those of its parts.
+    const whole = screen.getByRole("group", { name: "Tools (optional)" });
+    expect(within(whole).queryByRole("list", { name: "Chosen tools" })).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Publish craft" }));
+
+    await waitFor(() => expect(created).toHaveLength(1));
+    expect(created[0]).toMatchObject({
+      tools: [],
+      colors: [],
+      attributes: {},
+      parts: [
+        {
+          name: "Body",
+          materials: [41],
+          tools: [32],
+          dimensions: [{ type: "height", value: 12, unit: "cm" }],
+          colors: ["#ff0000"],
+        },
+      ],
+    });
+  }, 15_000);
+
   test("a part needs a name and a material, and each part is listed once", async () => {
     server.use(...signedIn());
     const { created } = publishHandlers();
@@ -864,7 +908,16 @@ describe("editing", () => {
 
   test("the parts of a craft are loaded for editing", async () => {
     const withParts = makeCraftDetail({
-      parts: [{ id: 5, name: "Body", materials: [materialItems[0]] }],
+      parts: [
+        {
+          id: 5,
+          name: "Body",
+          materials: [materialItems[0]],
+          tools: [toolItems[1]],
+          colors: ["#ff0000"],
+          dimensions: [{ type: "length", value: 30, unit: "cm" }],
+        },
+      ],
     });
     const patches: unknown[] = [];
     server.use(
@@ -880,6 +933,11 @@ describe("editing", () => {
     expect(await screen.findByLabelText("Part name")).toHaveValue("Body");
     const body = screen.getByRole("group", { name: "Body" });
     expect(within(body).getByRole("button", { name: "Remove Clay" })).toBeInTheDocument();
+    expect(
+      within(body).getByRole("button", { name: `Remove ${toolItems[1].name}` }),
+    ).toBeInTheDocument();
+    expect(within(body).getByLabelText("Amount")).toHaveValue("30");
+    expect(within(body).getByLabelText("Color code")).toHaveValue("#ff0000");
     await userEvent.click(screen.getByRole("button", { name: "Remove Body" }));
     await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 

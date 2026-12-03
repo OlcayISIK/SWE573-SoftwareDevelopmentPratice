@@ -1,10 +1,10 @@
-"""A craft can list parts made of their own materials, such as an iron blade and a wooden
-handle, beside the materials of the whole craft."""
+"""A craft can list parts with their own materials, tools, colors, and dimensions, such as an
+iron blade and a wooden handle, beside those of the whole craft."""
 
 import pytest
 
 from crafts import services
-from crafts.models import CraftPart, Material
+from crafts.models import CraftPart, Material, Tool
 from tests.factories import AdminFactory, CraftFactory
 from tests.payloads import craft_payload
 
@@ -19,6 +19,10 @@ def material(name):
 
 def part(name, *materials):
     return {"name": name, "materials": [material(item).id for item in materials]}
+
+
+def tool(name):
+    return Tool.objects.get(name=name)
 
 
 def shown(data):
@@ -77,6 +81,79 @@ def test_editing_replaces_the_parts(client_for, user):
     assert not CraftPart.objects.filter(craft_id=craft_id).exists()
 
 
+def test_a_part_has_its_own_tools_colors_and_dimensions(client_for, user):
+    blade = {
+        **part("Blade", "Iron"),
+        "tools": [tool("Hammer").id, tool("Anvil").id, tool("Hammer").id],
+        "colors": ["#C0C0C0", "#1e40af80"],
+        "dimensions": [
+            {"type": "length", "value": 30, "unit": "cm"},
+            {"type": "weight", "value": 250, "unit": "g"},
+        ],
+    }
+    payload = craft_payload(parts=[blade, part("Handle", "Bone")])
+
+    response = client_for(user).post(CRAFTS_URL, payload, format="json")
+
+    assert response.status_code == 201
+    blade_row, handle_row = response.json()["data"]["parts"]
+    assert [item["name"] for item in blade_row["tools"]] == ["Anvil", "Hammer"]
+    assert blade_row["colors"] == ["#c0c0c0", "#1e40af80"]
+    assert blade_row["dimensions"] == [
+        {"type": "length", "value": 30.0, "unit": "cm"},
+        {"type": "weight", "value": 250.0, "unit": "g"},
+    ]
+    # The details are optional, and a part without them has empty lists.
+    assert (handle_row["tools"], handle_row["colors"], handle_row["dimensions"]) == ([], [], [])
+
+
+def test_editing_keeps_the_details_of_the_parts_given(client_for, user):
+    client = client_for(user)
+    blade = {**part("Blade", "Iron"), "colors": ["#c0c0c0"], "tools": [tool("Hammer").id]}
+    craft_id = client.post(CRAFTS_URL, craft_payload(parts=[blade]), format="json").json()["data"][
+        "id"
+    ]
+    url = f"{CRAFTS_URL}{craft_id}/"
+
+    data = client.patch(url, {"name": "Yatağan"}, format="json").json()["data"]
+    assert data["parts"][0]["colors"] == ["#c0c0c0"]
+
+    data = client.patch(url, {"parts": [part("Blade", "Iron")]}, format="json").json()["data"]
+    assert (data["parts"][0]["tools"], data["parts"][0]["colors"]) == ([], [])
+
+
+@pytest.mark.parametrize(
+    "details",
+    [
+        {"colors": ["grey"]},
+        {"colors": ["#c0c0c0", "#c0c0c080"]},
+        {"colors": [f"#00000{index}" for index in range(10)] + ["#111111"]},
+        {"tools": [0]},
+        {"dimensions": [{"type": "length", "value": 3, "unit": "kg"}]},
+        {"dimensions": [{"type": "length", "value": 0, "unit": "cm"}]},
+        {"dimensions": [{"type": "length", "value": 3, "unit": "cm"}] * 2},
+        {"dimensions": [{"type": "length", "value": 3, "unit": "cm", "note": "x"}]},
+    ],
+)
+def test_invalid_part_details_are_rejected(client_for, user, details):
+    payload = craft_payload(parts=[{**part("Blade", "Iron"), **details}])
+
+    response = client_for(user).post(CRAFTS_URL, payload, format="json")
+
+    assert response.status_code == 400
+    assert "parts" in response.json()["errors"]
+
+
+def test_a_part_cannot_use_a_hidden_tool(client_for, user):
+    Tool.objects.filter(name="Hammer").update(is_hidden=True)
+    blade = {**part("Blade", "Iron"), "tools": [tool("Hammer").id]}
+
+    response = client_for(user).post(CRAFTS_URL, craft_payload(parts=[blade]), format="json")
+
+    assert response.status_code == 400
+    assert "parts" in response.json()["errors"]
+
+
 @pytest.mark.parametrize(
     "parts",
     [
@@ -127,6 +204,8 @@ def test_search_looks_in_parts_and_their_materials(api_client):
     assert search(api_client, "handle") == {"Yatağan"}
     assert search(api_client, "iron") == {"Yatağan"}
     assert search(api_client, "walnut blade") == {"Yatağan"}
+    handle.tools.add(tool("Anvil"))
+    assert search(api_client, "anvil") == {"Yatağan"}
     # A craft with several matching parts is listed once.
     assert api_client.get(CRAFTS_URL, {"search": "bone"}).json()["data"]["total"] == 1
 
@@ -140,3 +219,14 @@ def test_merging_a_material_moves_the_parts_that_use_it():
     services.merge_lookup(item=duplicate, into=material("Iron"), actor=AdminFactory())
 
     assert list(blade.materials.values_list("name", flat=True)) == ["Iron"]
+
+
+def test_merging_a_tool_moves_the_parts_that_use_it():
+    duplicate = Tool.objects.create(name="Forge hammer")
+    knife = CraftFactory(name="Yatağan")
+    blade = CraftPart.objects.create(craft=knife, name="Blade")
+    blade.tools.add(duplicate)
+
+    services.merge_lookup(item=duplicate, into=tool("Hammer"), actor=AdminFactory())
+
+    assert list(blade.tools.values_list("name", flat=True)) == ["Hammer"]

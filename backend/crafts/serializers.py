@@ -229,13 +229,31 @@ class CraftAttributesSerializer(StrictSerializer):
     )
 
     def validate_dimensions(self, dimensions):
-        types = [dimension["type"] for dimension in dimensions]
-        if len(types) != len(set(types)):
-            raise serializers.ValidationError("Enter each dimension once.")
-        return dimensions
+        return _unique_dimensions(dimensions)
 
     def to_internal_value(self, data):
         return _plain(super().to_internal_value(data))
+
+
+def _unique_dimensions(dimensions):
+    types = [dimension["type"] for dimension in dimensions]
+    if len(types) != len(set(types)):
+        raise serializers.ValidationError("Enter each dimension once.")
+    return _plain(dimensions)
+
+
+def _unique_colors(colors):
+    # The same color with another opacity counts as the same color.
+    values = [color[:7] for color in colors]
+    if len(values) != len(set(values)):
+        raise serializers.ValidationError("Enter each color once.")
+    return colors
+
+
+def _unique_tools(tools):
+    if len(tools) > MAX_TOOLS:
+        raise serializers.ValidationError(f"Choose at most {MAX_TOOLS} tools.")
+    return list(dict.fromkeys(tools))
 
 
 def _plain(value):
@@ -294,7 +312,7 @@ class CraftPlaceSerializer(serializers.ModelSerializer):
 
 
 class PartInputSerializer(StrictSerializer):
-    """A part of the craft made of its own materials."""
+    """A part of the craft with its own materials, tools, colors, and dimensions."""
 
     name = serializers.CharField(max_length=80, help_text='The part, such as "Blade" or "Handle".')
     materials = serializers.PrimaryKeyRelatedField(
@@ -303,19 +321,49 @@ class PartInputSerializer(StrictSerializer):
         allow_empty=False,
         help_text="What this part is made of.",
     )
+    tools = serializers.PrimaryKeyRelatedField(
+        queryset=_visible(Tool),
+        many=True,
+        required=False,
+        help_text="The tools this part is made with.",
+    )
+    colors = serializers.ListField(
+        child=ColorField(),
+        required=False,
+        max_length=MAX_COLORS,
+        help_text='The colors of this part, as "#rrggbb", or "#rrggbbaa" when see-through.',
+    )
+    dimensions = DimensionSerializer(
+        many=True,
+        required=False,
+        max_length=len(DIMENSION_TYPES),
+        help_text="The size, weight, or volume of this part, each type once.",
+    )
 
     def validate_materials(self, materials):
         if len(materials) > MAX_MATERIALS:
             raise serializers.ValidationError(f"Choose at most {MAX_MATERIALS} materials.")
         return list(dict.fromkeys(materials))
 
+    def validate_tools(self, tools):
+        return _unique_tools(tools)
+
+    def validate_colors(self, colors):
+        return _unique_colors(colors)
+
+    def validate_dimensions(self, dimensions):
+        return _unique_dimensions(dimensions)
+
 
 class CraftPartSerializer(serializers.ModelSerializer):
     materials = NamedItemSerializer(many=True, read_only=True)
+    tools = NamedItemSerializer(many=True, read_only=True)
+    colors = serializers.ListField(child=serializers.CharField(), read_only=True)
+    dimensions = DimensionSerializer(many=True, read_only=True)
 
     class Meta:
         model = CraftPart
-        fields = ["id", "name", "materials"]
+        fields = ["id", "name", "materials", "tools", "colors", "dimensions"]
         read_only_fields = fields
 
 
@@ -395,8 +443,9 @@ class CraftWriteSerializer(serializers.ModelSerializer):
         required=False,
         max_length=MAX_PARTS,
         help_text=(
-            "Parts made of their own materials, such as a metal blade and a wooden handle. "
-            "`materials` stays for what the whole craft is made of."
+            "Parts with their own materials, tools, colors, and dimensions, such as a metal "
+            "blade and a wooden handle. `materials`, `tools`, `colors`, and `attributes` stay "
+            "for the whole craft."
         ),
     )
     places = PlaceInputSerializer(
@@ -446,9 +495,7 @@ class CraftWriteSerializer(serializers.ModelSerializer):
         }
 
     def validate_tools(self, tools):
-        if len(tools) > MAX_TOOLS:
-            raise serializers.ValidationError(f"Choose at most {MAX_TOOLS} tools.")
-        return list(dict.fromkeys(tools))
+        return _unique_tools(tools)
 
     def validate_materials(self, materials):
         if len(materials) > MAX_MATERIALS:
@@ -472,11 +519,7 @@ class CraftWriteSerializer(serializers.ModelSerializer):
         return places
 
     def validate_colors(self, colors):
-        # The same color with another opacity counts as the same color.
-        values = [color[:7] for color in colors]
-        if len(values) != len(set(values)):
-            raise serializers.ValidationError("Enter each color once.")
-        return colors
+        return _unique_colors(colors)
 
     def validate(self, attrs):
         if "category" in attrs or "craft_type" in attrs:

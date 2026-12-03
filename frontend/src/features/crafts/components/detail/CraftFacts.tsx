@@ -4,9 +4,11 @@ import { Link } from "react-router";
 import { Tooltip } from "@/components/Tooltip";
 import { ReportItemButton } from "@/features/moderation/components/ReportDialog";
 
+import { formatAmount, formatDimensions, type Dimension } from "../../attributes";
 import { formatCraftDate } from "../../craftDate";
 import { placeName } from "../../place";
 import type { CraftDetail, NamedItem } from "../../types";
+import { Swatch } from "../Swatch";
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -38,6 +40,47 @@ function ItemList({ kind, items }: { kind: "tool" | "material"; items: NamedItem
         </li>
       ))}
     </ul>
+  );
+}
+
+type Part = CraftDetail["parts"][number];
+
+/** A part's size, weight, and volume, e.g. "length 30 cm · 250 g". */
+function partMeasures(dimensions: Dimension[]): string | null {
+  const measures = [
+    formatDimensions(dimensions),
+    formatAmount(dimensions, "weight"),
+    formatAmount(dimensions, "volume"),
+  ].filter(Boolean);
+  return measures.length ? measures.join(" · ") : null;
+}
+
+function PartDetails({ part }: { part: Part }) {
+  const measures = partMeasures(part.dimensions as Dimension[]);
+  return (
+    <>
+      <span className="block text-sm font-medium text-stone-800">{part.name}</span>
+      <div className="mt-1 space-y-1.5 border-l-2 border-stone-200 pl-3">
+        <ItemList kind="material" items={part.materials} />
+        {part.tools.length > 0 && (
+          <div>
+            <span className="text-xs text-stone-500">Made with</span>
+            <ItemList kind="tool" items={part.tools} />
+          </div>
+        )}
+        {measures && <p className="text-sm text-stone-700">{measures}</p>}
+        {part.colors.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5" aria-label={`Colors of ${part.name}`}>
+            {part.colors.map((color) => (
+              <li key={color} className="flex items-center gap-1">
+                <Swatch color={color} className="h-4 w-4 rounded-full" />
+                <span className="font-mono text-xs text-stone-600">{color}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -123,8 +166,7 @@ export function CraftFacts({ craft }: { craft: CraftDetail }) {
             <ul className="space-y-2">
               {parts.map((part) => (
                 <li key={part.id}>
-                  <span className="block text-sm font-medium text-stone-800">{part.name}</span>
-                  <ItemList kind="material" items={part.materials} />
+                  <PartDetails part={part} />
                 </li>
               ))}
             </ul>
