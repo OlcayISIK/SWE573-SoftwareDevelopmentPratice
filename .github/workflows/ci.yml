@@ -32,6 +32,8 @@ jobs:
       DATABASE_URL: postgres://ic:ic@localhost:5432/indigenous_crafts
     defaults:
       run:
+        # bash with pipefail, so a failing test fails the step even when piped to tee.
+        shell: bash
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
@@ -72,6 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
+        shell: bash
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
@@ -107,6 +110,9 @@ jobs:
     needs: [backend, frontend]
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Start the stack

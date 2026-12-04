@@ -21,7 +21,7 @@ test("the author's practice status is reported and an admin corrects it", async 
   const dialog = reporterPage.getByRole("dialog", { name: "Report the practice status" });
   await dialog.getByRole("radio", { name: /Endangered/ }).check();
   await dialog.getByLabel("Source").fill(source);
-  await dialog.getByLabel("Note").fill("Only a few workshops still weave it.");
+  await dialog.getByLabel("Note", { exact: true }).fill("Only a few workshops still weave it.");
   await dialog.getByRole("button", { name: "Send report" }).click();
   await expect(dialog.getByRole("status")).toContainText("An admin will review your report");
 
