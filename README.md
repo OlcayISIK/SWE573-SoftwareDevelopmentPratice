@@ -21,7 +21,7 @@ cd SWE573-SoftwareDevelopmentPratice
 docker compose up --build
 ```
 
-Then open http://localhost:5173 for the map, with 35 sample crafts, and http://localhost:8000/api/docs/ for the API documentation. To review reports, create an admin account:
+Then open http://localhost:5173 for the map, with 48 sample crafts, and http://localhost:8000/api/docs/ for the API documentation. To review reports, create an admin account:
 
 ```
 docker compose exec backend python manage.py createsuperuser
