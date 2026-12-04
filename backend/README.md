@@ -34,7 +34,7 @@ pip install ".[dev]"
 cp .env.example .env          # then edit DATABASE_URL, DJANGO_SECRET_KEY, JWT_SIGNING_KEY
 python manage.py migrate
 python manage.py createcachetable
-python manage.py load_sample_crafts     # optional: 35 sample crafts
+python manage.py load_sample_crafts     # optional: 48 sample crafts
 python manage.py runserver
 ```
 
