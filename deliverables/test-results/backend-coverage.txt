@@ -1,0 +1,84 @@
+Name                                                   Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------
+accounts/__init__.py                                       0      0   100%
+accounts/admin.py                                         26      0   100%
+accounts/apps.py                                           3      0   100%
+accounts/examples.py                                       9      0   100%
+accounts/models.py                                        60      7    88%   16, 28-32, 83
+accounts/selectors.py                                     16      0   100%
+accounts/serializers.py                                   64      0   100%
+accounts/services.py                                     102      5    95%   73-74, 103, 146-147
+accounts/tokens.py                                        15      0   100%
+accounts/urls.py                                           3      0   100%
+accounts/views.py                                         81      0   100%
+config/__init__.py                                         0      0   100%
+config/settings/__init__.py                                0      0   100%
+config/settings/base.py                                   54      1    98%   10
+config/settings/development.py                             6      6     0%   1-7
+config/settings/production.py                             13     13     0%   1-22
+config/settings/test.py                                   11      0   100%
+config/urls.py                                            11      2    82%   22, 24
+core/__init__.py                                           0      0   100%
+core/apps.py                                               3      0   100%
+core/exceptions.py                                        46      2    96%   50, 61
+core/logs.py                                              11      0   100%
+core/middleware.py                                        96      6    94%   49-50, 57, 127, 147, 153
+core/models.py                                            34      2    94%   41, 56
+core/pagination.py                                        11      0   100%
+core/permissions.py                                       12      1    92%   17
+core/renderers.py                                         14      1    93%   9
+core/schema.py                                            27      1    96%   19
+core/storage.py                                           55      6    89%   56, 71, 75-78
+core/validators.py                                        16      0   100%
+core/views.py                                             26      0   100%
+crafts/__init__.py                                         0      0   100%
+crafts/admin.py                                          140     10    93%   29, 51, 72, 74, 94, 117, 179-186, 257
+crafts/apps.py                                             3      0   100%
+crafts/colors.py                                          22      0   100%
+crafts/examples.py                                        30      0   100%
+crafts/geocoding.py                                       71      1    99%   48
+crafts/management/__init__.py                              0      0   100%
+crafts/management/commands/__init__.py                     0      0   100%
+crafts/management/commands/load_sample_crafts.py          19      2    89%   29-30
+crafts/management/commands/refresh_wikidata_names.py       9      0   100%
+crafts/models.py                                         204      6    97%   299, 334, 380, 405, 429, 468
+crafts/samples.py                                        101      1    99%   90
+crafts/selectors.py                                      186      4    98%   181-183, 442
+crafts/serializers.py                                    455      5    99%   275, 345, 389, 502, 559
+crafts/services.py                                       353      8    98%   84, 307-309, 398-402, 492
+crafts/signals.py                                          5      0   100%
+crafts/urls.py                                             6      0   100%
+crafts/views.py                                          211      0   100%
+crafts/wikidata.py                                        99      9    91%   60, 64-67, 85-94, 195
+moderation/__init__.py                                     0      0   100%
+moderation/admin.py                                      125     16    87%   27, 63, 67, 78, 93-107, 111, 115, 126
+moderation/apps.py                                         3      0   100%
+moderation/examples.py                                    17      0   100%
+moderation/models.py                                     123      5    96%   60, 106, 129, 201, 221
+moderation/selectors.py                                   67      4    94%   30, 48, 91, 115
+moderation/serializers.py                                183      0   100%
+moderation/services.py                                   188     12    94%   52-53, 127-128, 165, 168, 221-222, 228, 231, 290-291
+moderation/signals.py                                      4      0   100%
+moderation/urls.py                                         3      0   100%
+moderation/views.py                                      160      3    98%   194, 363-364
+notifications/__init__.py                                  0      0   100%
+notifications/admin.py                                     7      0   100%
+notifications/apps.py                                      5      0   100%
+notifications/models.py                                   22      1    95%   46
+notifications/receivers.py                                31      2    94%   27, 81
+notifications/selectors.py                                14      0   100%
+notifications/serializers.py                              30      0   100%
+notifications/services.py                                  7      0   100%
+notifications/urls.py                                      3      0   100%
+notifications/views.py                                    32      0   100%
+social/__init__.py                                         0      0   100%
+social/admin.py                                           10      0   100%
+social/apps.py                                             3      0   100%
+social/models.py                                          17      2    88%   19, 39
+social/selectors.py                                       29      0   100%
+social/serializers.py                                     20      0   100%
+social/services.py                                        19      0   100%
+social/urls.py                                             3      0   100%
+social/views.py                                           65      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                                   3929    144    96%
